@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.10.0
+- Benchmark beyond competitors: `/research-and-design-variants`, `cpo` and `taste.md` now ask for the world's best at the moment in question, consumer apps included, with the moment taken from each. Competitors set the floor, not the bar.
+- Every research artifact carries a "What I checked" list. A flow is reviewed as a click-through, and UI the product already ships is reused first.
+- `product-ux-standard`: "The first session" (magic moment, meet them at their level, no blank number fields for non-experts, conversation not a form, one earned peak and a designed end), and `vocabulary.md`: the professional names (labor illusion, time to value, anchoring, peak-end…) as lenses, not a checklist.
+- `design-critic`: names the peak and the end of a flow, and treats "plain, reads like a template" as a finding.
+
 ## 0.9.0
 - `design-critic` agent (ex-Linear senior designer): signs off the approved design before the build and the screenshots before the merge. The gate now runs it beside customer QA.
 - `taste.md` is the founders' working agreement, not one person's, so a teammate's sessions read true too ("Needs a founder" instead of a name).
