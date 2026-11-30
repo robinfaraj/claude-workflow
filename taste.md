@@ -25,7 +25,7 @@ These hold in every session, local or cloud, for whichever founder or teammate y
 - Keep conceptual integrity: one way to do each kind of thing. Before adding anything, list what already does a similar job (every message the product sends, every approval, every settings place). If the new thing would be a near-copy, merge them into one model with one set of rules and one place to change it, and delete the duplicates. Ten features that are similar but not the same is the failure this rule exists for.
 
 ## UI and UX bar (Linear / Apple level)
-- Look up 3–5 comparable screens on Mobbin before designing or polishing a screen (the Mobbin connector or MCP; say so if it is unavailable) and cite what you took.
+- Look up 3–5 comparable screens on Mobbin before designing or polishing a screen (the Mobbin connector or MCP; say so if it is unavailable) and cite what you took. Benchmark beyond competitors: include the world's best at that moment, consumer apps too, and put a short "What I checked" list in the artifact.
 - Roleplay the whole job from the app's home: finding the page, then doing the task. Never judge one row in isolation. Don't bolt another section onto a long page; restructure.
 - Every state gets a next step in place: success, waiting, refused, failed, empty, expired, no permission, offline, double press, stale, two people, phone. No dead ends; limits are visible with their value and liftable with one deliberate yes.
 - Use the shared primitives for loading, empty, error, saving and transitions instead of one-off markup.

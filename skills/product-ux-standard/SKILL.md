@@ -23,6 +23,8 @@ The user expects these small things thought through on every feature, across ses
 
 Call these out in the plan or artifact ("Details covered: …") so the user can see they were considered.
 
+The professional names for these ideas (labor illusion, time to value, anchoring, peak-end…) are in `vocabulary.md` beside this file. Use them to name a decision, not as moves to add.
+
 Everything here is backed by research done on 2026-10-25 (sources at the end). Don't redo that research for routine work; do targeted research only for a genuinely new kind of surface, and add what you learn to this file.
 
 ## 1. Honesty over theatre
@@ -115,6 +117,14 @@ Small, fast, purposeful; never decoration. Linear-level smoothness, not celebrat
 - Phone: controls wrap to their own row; no clipped labels; tiles 2×2.
 - New UI borrows its shapes from the surface it sits beside; it never invents its own. Before styling, grep the neighbouring components for radius, padding, gap and text size, and copy them. Postel's tiers are: main cards `rounded-[14px]`, card header strip `min-h-10 px-4 py-2 text-xs`, card body `px-4 sm:px-5 pt-4 pb-4`; secondary panels (e.g. "Why this post") `rounded-[10px] px-3.5 py-3 text-xs`, with a 13px medium heading; list rows `rounded-[7px] px-2.5 py-2`; stacked cards `gap-4`. A secondary thing must not look like a second main card. The brand guide's `rounded-lg` is outdated for the new shell.
 - A placeholder or wait state that turns into a real card uses that card's exact shell, including controls that change its height (e.g. platform tabs, shown at rest with `inert`). Verify by measuring edges in screenshots of both states: same pixel, or it jumps.
+
+## 9b. The first session (onboarding, setup, any "first time" flow)
+
+- **Design for the magic moment.** Name the moment the user feels the product works for them (their own data read back to them, a hated chore gone), and get them there in the first session. Measure time to value.
+- **Meet them at their level.** Customers differ more than we expect, and knowing the tool is not the same as knowing their own numbers. Ask once how they work, then branch: beginners get a suggested answer and the why, experts get drafts from their own data and can type straight in (the TurboTax lesson).
+- **Never a blank number field for a non-expert.** Start from what we already know (their history, their store, their audit), ask concrete scenarios instead of thresholds, and show the arithmetic.
+- **Conversation, not a form,** when the product has a character or agent: it asks on the answer screen in its own voice, answers are tiles that move it on, and what it learns fills in visibly.
+- **One earned peak and a designed end.** Something real happens at the peak (the first number they never knew, the first change approved), small and once. The last screen says what happens next and when.
 
 ## 10. The review loop (before showing any UI)
 
