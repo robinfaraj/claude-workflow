@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.11.1
+- `feature-research`: iterate with customer-qa (beginner, unusual case, expert) and design-critic in parallel until both sign off, at most three rounds, before showing anyone.
+
 ## 0.11.0
 - `feature-research`: the founders' research workflow (what's live, users' words, the world's best, reuse, a clickable prototype with a "What I checked" panel, design critic before showing, what pushback means). Loads on its own; a project extends it with a skill of the same name.
 
