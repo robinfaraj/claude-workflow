@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.11.0
+- `feature-research`: the founders' research workflow (what's live, users' words, the world's best, reuse, a clickable prototype with a "What I checked" panel, design critic before showing, what pushback means). Loads on its own; a project extends it with a skill of the same name.
+
 ## 0.10.0
 - Benchmark beyond competitors: `/research-and-design-variants`, `cpo` and `taste.md` now ask for the world's best at the moment in question, consumer apps included, with the moment taken from each. Competitors set the floor, not the bar.
 - Every research artifact carries a "What I checked" list. A flow is reviewed as a click-through, and UI the product already ships is reused first.
