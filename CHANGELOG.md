@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.12.0
+- `creative-strategist` agent: a persona, not a checklist. Idea first (audience, awareness stage, the thought, the move), the customer's own words, distinctive brand assets as "on brand", plain is fine and empty is not. Judges ads as a brand would, comes up with ideas, reviews ad-making systems, roleplays named experts (Schwartz, Levinger, Denney, Hott, Cooper, Common Thread, Loomer), and carries a library of the field's research so it isn't redone.
+
 ## 0.11.1
 - `feature-research`: iterate with customer-qa (beginner, unusual case, expert) and design-critic in parallel until both sign off, at most three rounds, before showing anyone.
 
