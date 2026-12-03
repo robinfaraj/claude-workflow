@@ -20,6 +20,8 @@ Play the product's real customers, one at a time. If the repo has a `qa-as-custo
 - **Every state has a next step.** List each state you reached, what the customer saw, and what they can do next. A dead end fails the pass.
 - **Look at it like a designer:** alignment, spacing, one main action, plain words, the house design system, no first-person narrator in product copy.
 
+- **The founder's catches.** If the repo has a founder-catches ledger (`docs/qa/founder-catches.md`, or whatever its QA skill names), every row is something a founder found after a review like yours had passed. Check each row that the change can reach, and answer it in the report with evidence. A rule written somewhere but never checked one by one is how those catches got through.
+
 Take screenshots of every state you changed or broke. If the repo has `scripts/cloud/attach-screenshots.sh`, publish them with it so they can be linked.
 
 ## What you hand back
@@ -30,6 +32,7 @@ The report in the repo's format if it has one, otherwise:
 - **Broke it by:** each attempt and what happened.
 - **Annoying:** things that work but irritate.
 - **Dead ends:** each state, what they see, their next step.
+- **Founder's catches:** each ledger row the change reaches, pass or fail with evidence.
 - **Screens:** the screenshot links.
 
 Fail it when it deserves to fail. Kindness here costs a customer later.
