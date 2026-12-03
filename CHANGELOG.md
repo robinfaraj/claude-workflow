@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.13.0
+- `store-strategist` agent: a D2C store operator who judges store pages on profit per visitor, not looks. Offer before page, the three-second phone test, order value from structure rather than discounts, subtract before adding, and a measurement plan before anything ships. Reads the Tinkers library `docs/knowledge/d2c-stores/` (operators, 837 cited podcast claims, profit levers, measurement, page library, checks). Calibrated blind on two customer stores: it checked claims against the live store and caught a wrong price the earlier panel missed.
+
 ## 0.12.1
 - `creative-strategist`: one call per ad (would I upload it untouched?), clean direct product ads count for warm audiences, and the at-a-glance faults Manu rejects. From calibrating against Manu's 48 blind verdicts (67% agreement before).
 
