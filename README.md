@@ -25,8 +25,9 @@ A working method for Claude Code, as commands. Each one replaces something that 
 | `creative-strategist` | Performance creative strategist for paid-social ads. Comes up with the ideas, judges ads as a brand would, reviews ad-making systems, roleplays named experts, and carries the field's research. |
 | `store-strategist` | D2C store operator and conversion strategist for Shopify stores. Audits a store, judges page changes on profit per visitor, designs offers, plans how a change is measured, roleplays named operators, and reads the Tinkers store library. |
 | `design-critic` | Ex-Linear senior designer. Signs off the design before the build and the screenshots before the merge. |
+| `founder-walk` | Walks a whole flow in one sitting, as a founder does after a merge: screens that disagree, things that don't belong, questions a beginner can't answer, silent sound or voice, limits. Checks every row of the founder-catches ledger. |
 
-The working agreement runs the CPO and CTO before any non-trivial build, then customer QA and the design critic after it, without being asked.
+The working agreement runs the CPO and CTO before any non-trivial build, then customer QA and the design critic after it (and the founder walk on any flow), without being asked.
 
 ## Always on
 
