@@ -23,6 +23,7 @@ A working method for Claude Code, as commands. Each one replaces something that 
 | `cto` | Engineering lead, Vercel and Stripe bar. Delete or reuse first, simplest design, cost, risk, proof. |
 | `customer-qa` | Independent tester. Roleplays real customers, breaks it, checks every number, screenshots. |
 | `creative-strategist` | Performance creative strategist for paid-social ads. Comes up with the ideas, judges ads as a brand would, reviews ad-making systems, roleplays named experts, and carries the field's research. |
+| `store-strategist` | D2C store operator and conversion strategist for Shopify stores. Audits a store, judges page changes on profit per visitor, designs offers, plans how a change is measured, roleplays named operators, and reads the Tinkers store library. |
 | `design-critic` | Ex-Linear senior designer. Signs off the design before the build and the screenshots before the merge. |
 
 The working agreement runs the CPO and CTO before any non-trivial build, then customer QA and the design critic after it, without being asked.
