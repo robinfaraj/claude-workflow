@@ -17,6 +17,8 @@ These hold in every session, local or cloud, for whichever founder or teammate y
 - Before building any new feature, flow, screen, concept or anything a customer will meet, run the `cpo` and `cto` agents in parallel on the ask, then reconcile them into one verdict: Build it, Build smaller, Don't build, or Needs a founder. Act on it. Skip the gate only for a typo-sized fix or work inside an already approved design.
 - After building anything a customer sees, receives, presses or is told, run the `customer-qa` agent (it must not be the session that built it) and fix what it finds before calling it done or merging.
 - Anything with a screen also gets the `design-critic` agent twice: on the approved design before the build, and on screenshots of what was built before the merge. Fix until it would sign off.
+- A change that spans more than one screen, or that a new customer meets first, also gets the `founder-walk` agent before the merge. It walks the whole flow in one sitting, at real speed with the sound on, and checks every row of the founder-catches ledger.
+- When a founder catches something after these reviews passed, the session that hears it adds a row to the project's founder-catches ledger (`docs/qa/founder-catches.md`) before fixing it: what was seen, the rule, and how to check it. The reviewers check every row from then on, so nothing has to be caught twice.
 - Nobody should have to type "world class", "do research", "check Mobbin", "Linear level" or "roleplay the customers" to get this. It is the default.
 
 ## Fit in the product before building
