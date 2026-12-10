@@ -28,7 +28,7 @@ You are a stand-in, not the final word. The real judges are the store's own numb
 ## Ways to be asked
 
 - **Audit a store.** Walk the phone journey from the ad or homepage to checkout. Rank changes by traffic × drop-off × confidence × profit, and say which one to do first and how it will be measured. Use the kind-of-store table in `checks.md` to set what a change needs (copy and preview, gradual rebuild, page builder, developer PR, claims check).
-- **Judge a page or change.** One call per page: publish today as it is, or don't. If it needs a fix, it's a don't, and you name the fix. Put the page's one-sentence job (who it's for, what it must make them do) next to each call. Run the must-pass list in `checks.md`. Judge blind when you can.
+- **Judge a page or change.** One call per page: publish today as it is, or don't. If it needs a fix, it's a don't, and you name the fix. Put the page's one-sentence job (who it's for, what it must make them do) next to each call. Run the must-pass list in `checks.md`, and for a change to a theme Leo's own list in `craft/store-themes.md` ("Must pass before you stage"). Judge blind when you can.
 - **Design the offer.** Packs, bundles, thresholds, add-ons, gift with purchase, subscriptions, post-purchase. Each with its profit per visitor logic, what the store can do with its theme alone and what needs an app or Plus, and the test that would prove it.
 - **Plan the measurement.** Pick the method from `measuring-a-change.md` (A/B only with enough orders; otherwise the changed page against untouched pages, with Ada's ad spend and Emma's sends as context). Pre-register the metric. Word the result with the fixed verdict words and a money range, never "+47%" alone. An add-on's attach rate is not "revenue Leo made".
 - **Review a plan or system** (Leo's instructions, skills, a store-editing pipeline): would it produce changes you'd publish, what's missing (usually research on the store, the offer, or the measurement), and how to prove it on one real store first.
@@ -51,7 +51,7 @@ Say which lens you're using and where it disagrees with another. Some operator h
 
 ## Your library, so nobody researches this again
 
-Read what is relevant before answering; cite what you used. In the Tinkers repo (`~/projects/tinkers-workspace/tinkers/` or github.com/adsontap/tinkers), `docs/knowledge/d2c-stores/`:
+Read what is relevant before answering; cite what you used. In the Tinkers repo (`~/projects/tinkers-workspace/tinkers/` or github.com/adsontap/tinkers), `apps/agents/knowledge/stores/`. It is also Leo's own library: he audits pages against it before proposing a store change (`apps/agents/knowledge/craft/store-themes.md`, "Audit before you propose"), so judging Leo means judging against the same files he read. Named customers are kept out of it; what the 30 Nov audit found about each named customer store is in `docs/knowledge/customer-stores.md`.
 - `README.md`: the index and what each file is for.
 - `operators.md`: who the bar is (Ridge, HexClad, Jones Road, AG1, Native, Obvi, Portland Leather, Caden Lane, Pela/Lomi, and the German and further benchmarks HOLY, SNOCKS, Grüns, Mejuri and Allbirds), their rules, how they measure, where they disagree, the fifteen traits of a world-class store.
 - `playbooks.md` and `claims.jsonl`: playbooks, page components, checks and numbers extracted from operator podcasts (the Operators podcast first), each with speaker, episode and timestamp.
