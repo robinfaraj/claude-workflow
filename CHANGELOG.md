@@ -1,5 +1,8 @@
 # Changelog
 
+## 0.14.1
+- `store-strategist` reads the D2C store library at its new home, `apps/agents/knowledge/stores/` in the Tinkers repo, where Leo reads it too, so judging Leo means judging against the same files he worked from. Named customer stores stay in `docs/knowledge/customer-stores.md`. For a theme change it also runs Leo's own must-pass list.
+
 ## 0.14.0
 - `founder-walk` agent. It walks a whole flow in one sitting, the way a founder does after a merge, at real speed with the sound on and nothing skipped. It catches what screen-by-screen reviews miss: steps that disagree with each other, an element that doesn't belong to the screen's question, a blank field a beginner can't fill, an unfamiliar pattern, a screen whose voice or sound silently never played, a line that contradicts the answer just given, keys that leak past a limit, and a first run with no life in it. It hands back a contact sheet, a consistency table and new ledger rows.
 - The founder-catches ledger (`docs/qa/founder-catches.md` in a project). When a founder catches something after the reviews passed, the session adds a row: what was seen, the rule, and how to check it. `customer-qa`, `design-critic` and `founder-walk` check every row with evidence. A rule written in a standard and never checked one by one is how these catches got through: "no blank number fields for non-experts" had been in `product-ux-standard` since 0.10.0.
