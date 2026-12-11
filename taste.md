@@ -10,6 +10,8 @@ These hold in every session, local or cloud, for whichever founder or teammate y
 - Before saying "live", run the core path on the deployed thing as a user would (sign in, the email arrives, the main action works) and look at the screenshots yourself.
 - Report outcomes, not process: what is live, how it was checked, screenshots, how to try it. No "PR opened, reviewer running" updates.
 - Before proposing, read what already exists: earlier research, artifacts, decisions and tickets from other sessions and accounts. Build on them instead of redoing or quietly contradicting them.
+- A handoff, spec or ticket links an approved artifact together with its local copy (`~/artifacts/<slug>/`, listed in `~/artifacts/INDEX.md`), never the link alone: a link made on another account answers 403.
+- When work moves to a new session, start that session yourself (`/handoff-to-new-session`) and close this one out; never hand the person a command to type or a checklist to run before closing.
 - The founders are the taste bottleneck, not the execution one. Run no-taste work in parallel; batch taste calls on one short decision page with a recommendation and a default for each.
 - A fix is not done while the same failure can recur somewhere else. Fix the class, not the instance.
 

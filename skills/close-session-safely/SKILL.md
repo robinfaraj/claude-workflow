@@ -16,6 +16,8 @@ Check each item for real; do not answer from memory of the conversation.
 7. **Tickets.** Update the tracker as the global rules say. Open follow-ups get a ticket, not a note in this chat.
 8. **Clean up.** Remove worktrees you created whose work is merged (never force), and scratch files and servers. Follow the cleanup rules in the global CLAUDE.md.
 9. **Memory.** Save anything a future session needs that is not in the code, the tickets or git.
+10. **Artifacts.** Every design or spec this session published has a local copy in `~/artifacts/` (a hook keeps it; `~/artifacts/INDEX.md` lists them). If the index marks one "may be stale", call `read_artifact` on it from the account that owns it: the hook writes the fresh copy and clears the mark.
+11. **Work that must go on.** If a next session is needed, start it yourself with `/handoff-to-new-session`; never leave the user a command to type.
 
 ## Answer
-Start with one line: **Yes, safe to close** or **Not yet**, and why. Then at most six lines: what is live, what is still open and where it is tracked, what you cleaned up. If something keeps running after the session closes, say where they will hear about it.
+Start with one line: **Yes, safe to close** or **Not yet**, and why. Then at most six lines: what is live, what is still open and where it is tracked, what you cleaned up. If something keeps running after the session closes, or you started a next session, say where they will see it (Maxwell, or `claude attach <id>`).

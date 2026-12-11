@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.15.0
+- `/handoff-to-new-session` starts the next session itself: it writes the brief, runs `scripts/start-session.py` (`claude --bg` in the repo's main checkout, on this account unless it is nearly out of room, then on the work account with the most room), checks that `claude agents` shows it running, closes this session out and says in one line where to open it. Nobody types a start command or runs a checklist before closing. `/close-session-safely` and `/work-overnight` start successors the same way.
+- `hooks/artifact-mirror.py`: a local copy of every artifact a session publishes in `~/artifacts/<slug>/`, with one index, `~/artifacts/INDEX.md`, so a design approved on one account can be read from all of them. Handoffs and specs link an artifact together with its local copy (`taste.md`).
+
 ## 0.14.2
 - `taste.md`: an Agents section. Research, search and reading agents run on Sonnet; builders, reviewers and the gate agents keep the default. A fresh agent with a brief is preferred over a fork, which cost about five times as much per run. From a 40-day usage analysis where 97% of usage ran on Opus.
 
