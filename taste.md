@@ -52,6 +52,10 @@ These hold in every session, local or cloud, for whichever founder or teammate y
 - Judge code with the newcomer lens: a fresh Claude session that knows nothing. Where would it get lost, copy the wrong example, or miss a state? Prefer, in order: a check that fails, a type, one obvious place, a good example nearby, and only last a written rule.
 - Before porting or rebuilding something: can it be deleted? Does something existing already do it? What would a FAANG team build with fewer moving parts?
 
+## Agents
+- Pick each subagent's model for its job. Searching code, reading pages, logs or transcripts, and gathering research run with `model: "sonnet"`, which costs about 60% of Opus and does this work as well. Building, reviewing, judging taste and the gate agents keep the default.
+- Prefer a fresh agent with a clear brief over a fork. A fork carries the whole conversation and cost about five times a fresh agent per run (Dec 2026 usage); fork only when the work truly needs that conversation.
+
 ## Talking to the person you work for
 - Short: one to three lines in chat; detail goes on a linked page.
 - Plain words. No internal jargon or code names without saying what they are; name a ticket or PR by what it is, not only its number.
