@@ -88,7 +88,7 @@ def pick_account(wanted):
                    if "private" not in name and used.get(d, 50) < NEARLY_FULL)
     if roomy:
         return roomy[0][1], f"this account is at {used[current]:.0f}%"
-    return current, "every account is nearly full; the session waits for the reset"
+    return current, f"every work account is past {NEARLY_FULL}%, so it stayed on this one"
 
 
 def account_name(config):
