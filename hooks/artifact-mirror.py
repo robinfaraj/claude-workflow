@@ -116,7 +116,9 @@ def texts_of(response):
 
 def read_document(response):
     """read_artifact's answer: a JSON summary, then the page inside an untrusted-document tag."""
-    for text in texts_of(response):
+    blocks = texts_of(response)
+    # The summary and the page arrive as separate text blocks; read them as one.
+    for text in ["".join(blocks)] + blocks:
         try:
             summary, end = json.JSONDecoder().raw_decode(text.lstrip())
         except ValueError:
