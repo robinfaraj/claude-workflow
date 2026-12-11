@@ -10,7 +10,7 @@ A working method for Claude Code, as commands. Each one replaces something that 
 | `/review-until-polished` | Review rounds on the running thing: three kinds of user, edge cases, a design lead's eye, clarity, copy, code. Fix, repeat, up to four rounds. |
 | `/merge-deploy-verify` | Merge, deploy, check the live result. Only runs when typed. |
 | `/close-session-safely` | "Can I close this session?" Checks code, PRs, deploys, running tasks, promises, tickets, and cleans up. |
-| `/handoff-to-new-session` | Writes a one-page brief so a fresh session can take over. |
+| `/handoff-to-new-session` | Writes a one-page brief, starts the next session on it in the background (on the account with room) and checks it runs. Nobody types a command. |
 | `/work-overnight <goal>` | Unattended run: plan and blockers up front, then a morning report. |
 | `/review-code-quality <area>` | Codebase review from evidence, ending in checks and types, not more rules. |
 | `/improve-workflow-commands` | Reads recent prompt history and proposes improvements to these commands. Only runs when typed. |
@@ -40,6 +40,17 @@ Installed as a plugin, `taste.md` is loaded at the start of every session by a S
   },
   "enabledPlugins": { "flow@claude-workflow": true }
 }
+```
+
+## Local copies of artifacts
+
+Each Claude account is its own organisation, so an artifact made on one account answers 403 on another. `hooks/artifact-mirror.py` keeps a local copy of every page a session publishes, in `~/artifacts/<slug>/`, and one index, `~/artifacts/INDEX.md` (title, account, project, date, session, link). An `edit_version` is replayed on the local copy when it holds that exact version; otherwise the index says "may be stale", and the next `read_artifact` of it from the owning account refreshes the copy. Turn it on once in `~/.claude/settings.json`, which every local account shares:
+
+```json
+"PostToolUse": [{
+  "matcher": "mcp__claude-artifacts__(publish_version|publish_files|edit_version|db_write|read_artifact)",
+  "hooks": [{ "type": "command", "command": "/usr/bin/python3 \"$HOME/projects/claude-workflow-main/hooks/artifact-mirror.py\" 2>/dev/null || true", "timeout": 15 }]
+}]
 ```
 
 ## For a team repo

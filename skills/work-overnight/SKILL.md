@@ -17,6 +17,7 @@ Goal for the morning: $ARGUMENTS (default: finish what this session is working o
 - Do not stop to ask. Decide like an owner (see `/apply-quality-bar`), note each decision in one line for the morning report.
 - If you hit a usage limit, the session continues on its own after the reset; leave it.
 - If one item is blocked, write down why and move to the next. Never sit idle waiting.
+- If the context grows very long, or a separate piece of work should run beside this one, hand it to a fresh session with `/handoff-to-new-session`: it starts the session itself, so the work goes on without anyone at the keyboard. List every session you started in the morning report.
 - Run `/review-until-polished` on anything user-facing before calling it finished.
 - Keep tickets current as the global rules say.
 
@@ -24,5 +25,6 @@ Goal for the morning: $ARGUMENTS (default: finish what this session is working o
 - **Done and verified**, with links (PR, preview, live URL, build).
 - **Decisions I made**, one line each.
 - **Blocked**, with exactly what is needed from them.
+- **Sessions I started**, each with its name and where to open it (Maxwell, or `claude attach <id>`).
 - **Look at this first**: the one thing they should check.
 Send a push notification when the report is ready, if that tool is available.
