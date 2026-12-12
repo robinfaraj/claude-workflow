@@ -104,22 +104,29 @@ def merge(store, classified_path):
         item = {**{k: v for k, v in inbox.get(item.get("id"), {}).items() if k in ("at", "session")}, **item}
         hit = {"date": item.get("at", classified["date"])[:10], "msg": item.get("id"),
                "session": item.get("session"), "quote": item.get("quote", "")[:240]}
-        if item["kind"] == "complaint":
-            key = item["complaint"]
+        kind = item.get("kind")
+        if kind == "complaint":
+            key = item.get("complaint")
+            if not key:
+                print(f"skipped a complaint without a key: {item.get('id')}", file=sys.stderr)
+                continue
             entry = data["complaints"].setdefault(key, {
                 "customer": item.get("customer", "?"), "problem": item.get("problem", key),
                 "repo": item.get("repo"), "reports": [], "answers": [], "session_started": None})
             if hit["msg"] not in {r["msg"] for r in entry["reports"]}:
                 entry["reports"].append(hit)
-            if item.get("answer"):
-                entry["answers"].append({"date": hit["date"], "answer": item["answer"][:300],
+            if item.get("answer") and hit["msg"] not in {a.get("msg") for a in entry["answers"]}:
+                entry["answers"].append({"date": hit["date"], "msg": hit["msg"], "answer": item["answer"][:300],
                                          "proven": bool(item.get("proven"))})
             continue
-        if item["kind"] not in ("taste", "mechanical"):
+        if kind not in ("taste", "mechanical"):
             continue
-        key = item["theme"]
+        key = item.get("theme")
+        if not key:
+            print(f"skipped a {kind} item without a theme: {item.get('id')}", file=sys.stderr)
+            continue
         theme = data["themes"].setdefault(key, {
-            "title": item.get("title", key), "kind": item["kind"], "layer": "none",
+            "title": item.get("title", key), "kind": kind, "layer": "none",
             "entry": None, "added": None, "hits": [], "always_wrong": False, "repo": None})
         theme["always_wrong"] = theme["always_wrong"] or bool(item.get("always_wrong"))
         theme["repo"] = theme.get("repo") or item.get("repo")

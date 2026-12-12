@@ -6,6 +6,9 @@
 - `customer-qa` has a prove-a-fix mode: be that customer on the live product, record it, "not proven" when their setup can't be reached.
 - Smaller always-loaded context: `taste.md` is a one-page core (the UI and copy bar moved into `product-ux-standard`, which loads with screen work), and `product-ux-standard` is a short core with its detail in `references/` read only when that work comes up.
 - `plugin.json` and this changelog are back: the 0.15.2 release emptied both. `scripts/check.py` (run in CI) now fails on an empty or invalid manifest, a changelog whose top entry isn't the manifest's version, a skill without a name and description, and scripts that don't compile.
+- The nightly run has no connectors, since it reads text other people pasted; the weekly summary goes out from a second run that can only send one Slack message. A replayed day (`LEARN_DRY_RUN=1`) cannot start a session.
+- A correction repeated on another day counts again; messages that a person did not type (headless runs, other agents) are left out by the log's own source fields; times are local; Slack webhooks, cloud keys, bearer tokens and passwords in URLs are masked.
+- A failed night writes `FAILED` in the store, which the next session shows. A lock left by a killed run is taken over.
 
 ## 0.15.2
 - `start-session` says it stayed on this account when every account is busy.
@@ -18,7 +21,7 @@
 - `hooks/artifact-mirror.py`: a local copy of every artifact a session publishes in `~/artifacts/<slug>/`, with one index, `~/artifacts/INDEX.md`, so a design approved on one account can be read from all of them. Handoffs and specs link an artifact together with its local copy (`taste.md`).
 
 ## 0.14.2
-- `taste.md`: an Agents section. Research, search and reading agents run on Sonnet; builders, reviewers and the gate agents keep the default. A fresh agent with a brief is preferred over a fork, which cost about five times as much per run. From a 40-day usage analysis where 97% of usage ran on Opus.
+- `taste.md`: an Agents section. Research, search and reading agents run on Sonnet; builders, reviewers and the gate agents keep the default. A fresh agent with a brief is preferred over a fork, which cost about five times as much per run.
 
 ## 0.14.0
 - `founder-walk` agent. It walks a whole flow in one sitting, the way a founder does after a merge, at real speed with the sound on and nothing skipped. It catches what screen-by-screen reviews miss: steps that disagree with each other, an element that doesn't belong to the screen's question, a blank field a beginner can't fill, an unfamiliar pattern, a screen whose voice or sound silently never played, a line that contradicts the answer just given, keys that leak past a limit, and a first run with no life in it. It hands back a contact sheet, a consistency table and new ledger rows.
@@ -26,10 +29,10 @@
 - `design-critic` compares the screens of a flow side by side, not only one at a time.
 
 ## 0.13.0
-- `store-strategist` agent: a D2C store operator who judges store pages on profit per visitor, not looks. Offer before page, the three-second phone test, order value from structure rather than discounts, subtract before adding, and a measurement plan before anything ships. Reads the Tinkers library `docs/knowledge/d2c-stores/` (operators, 837 cited podcast claims, profit levers, measurement, page library, checks). Calibrated blind on two customer stores: it checked claims against the live store and caught a wrong price the earlier panel missed.
+- `store-strategist` agent: a D2C store operator who judges store pages on profit per visitor, not looks. Offer before page, the three-second phone test, order value from structure rather than discounts, subtract before adding, and a measurement plan before anything ships. Reads the Tinkers library `docs/knowledge/d2c-stores/` and was calibrated blind on real stores.
 
 ## 0.12.1
-- `creative-strategist`: one call per ad (would I upload it untouched?), clean direct product ads count for warm audiences, and the at-a-glance faults Manu rejects. From calibrating against Manu's 48 blind verdicts (67% agreement before).
+- `creative-strategist`: one call per ad (would I upload it untouched?), clean direct product ads count for warm audiences, and the at-a-glance faults a brand rejects, calibrated against blind verdicts.
 
 ## 0.12.0
 - `creative-strategist` agent: a persona, not a checklist. Idea first (audience, awareness stage, the thought, the move), the customer's own words, distinctive brand assets as "on brand", plain is fine and empty is not. Judges ads as a brand would, comes up with ideas, reviews ad-making systems, roleplays named experts (Schwartz, Levinger, Denney, Hott, Cooper, Common Thread, Loomer), and carries a library of the field's research so it isn't redone.

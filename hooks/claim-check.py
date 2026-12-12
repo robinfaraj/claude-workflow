@@ -3,13 +3,15 @@
 
 Matches Slack (and similar) send, draft and schedule tools. When the text claims a
 fix ("fixed", "works now", "is live", "resolved", "behoben", "funktioniert jetzt"...)
-and carries no link, the call is refused with the reason, so the session either links
+and carries no link, the call is refused (any link passes: the hook can't tell a
+recording from another page, so it is a reminder at the moment of sending, not a proof check) with the reason, so the session either links
 the recording of the customer's task done on the live product, or says honestly what
 is still unproven. Internal notes that only mention a fix in passing pass when they
 carry a link (a PR, a run) too. Never fails the tool on its own errors.
 """
 
 import json
+import os
 import re
 import sys
 
@@ -17,12 +19,14 @@ import sys
 # done their task: "a refresh should show them on", "one press and they go live",
 # "this was a small bug on our side", "sorry for the confusion".
 CLAIM = re.compile(
-    r"\b(fixed|fix is (out|live|in)|works now|working now|it works|now works|"
-    r"(is|are|now|go|goes|went) live|resolved|sorted( now)?|all good now|"
-    r"should (now )?(show|work|be (on|live|working|fine)|appear)|from now on|"
+    r"\b((is|are|got|been|we|i'?ve|i|we'?ve|it'?s|now) fixed(?! (at|price|fee|rate|term|amount))|fixed (it|now|this|that)|fix is (out|live|in)|"
+    r"works now|working now|it works|now works|should be (good|fine|ok|working)( now)?|"
+    r"(it'?s|is|are|now|go|goes|went) live|live now|shipped|deployed|resolved|sorted( now)?|all good now|"
+    r"try (it )?again|should (now )?(show|work|appear)|"
     r"(was|is) a (small |tiny |little )?(bug|glitch|issue) on our (side|end)|"
-    r"(a |the )?misunderstanding|(the |any )?confusion|not a bug|won'?t happen again|"
-    r"behoben|gefixt|funktioniert (jetzt|wieder)|klappt (jetzt|wieder)|ist live|geht jetzt)\b", re.I)
+    r"(a |the )?misunderstanding|sorry for the confusion|not a bug|won'?t happen again|"
+    r"behoben|gefixt|repariert|erledigt|funktioniert (jetzt|wieder)|klappt (jetzt|wieder)|läuft wieder|ist live|geht jetzt)\b",
+    re.I)
 LINK = re.compile(r"https?://|<https?:|\.(mp4|mov|gif|webm|png)\b", re.I)
 
 
@@ -40,7 +44,10 @@ def main():
         event = json.load(sys.stdin)
     except ValueError:
         return 0
-    text = text_of(event.get("tool_input") or {})
+    if os.environ.get("LEARN_WEEKLY") == "1":  # the learning job's weekly note to its own owner
+        return 0
+    tool_input = event.get("tool_input")
+    text = text_of(tool_input if isinstance(tool_input, dict) else {})
     if not text or not CLAIM.search(text) or LINK.search(text):
         return 0
     reason = (

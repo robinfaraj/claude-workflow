@@ -45,6 +45,12 @@ SECRETS = [
     (re.compile(r"(?i)((api|access|secret|private)[ _-]?(key|token)|password|passwort)\s*[:=]?\s*\S{8,}"), r"\1 [secret]"),
     (re.compile(r"\b[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}\b(?=[^\n]{0,3}$|\"|\s*\))"), "[id]"),
     (re.compile(r"\b[A-Fa-f0-9]{40,}\b"), "[secret]"),
+    (re.compile(r"https://hooks\.slack\.com/\S+"), "[secret]"),
+    (re.compile(r"\b(AKIA|ASIA)[A-Z0-9]{16}\b"), "[secret]"),
+    (re.compile(r"\bAIza[0-9A-Za-z_\-]{30,}"), "[secret]"),
+    (re.compile(r"(?i)\bbearer\s+[A-Za-z0-9._\-]{12,}"), "Bearer [secret]"),
+    (re.compile(r"\b([a-z][a-z0-9+]*://)[^\s:/@]+:[^\s@]+@"), r"\1[secret]@"),
+    (re.compile(r"(?i)\b(token|secret|key)\s*[:=]\s*\S{8,}"), r"\1: [secret]"),
     # prefix_ keys of any vendor (tsk_..., tcli_..., re_..., phc_...): a short prefix, then a long
     # tail with digits in it, which a snake_case name never has
     (re.compile(r"\b[A-Za-z]{2,6}_(?=[A-Za-z0-9_\-]*\d)[A-Za-z0-9_\-]{20,}"), "[secret]"),
@@ -75,6 +81,13 @@ def assistant_text(raw):
         return text_of(json.loads(raw).get("message", {}).get("content"))
     except ValueError:
         return ""
+
+
+def local_time(ts):
+    try:
+        return dt.datetime.fromisoformat(ts.replace("Z", "+00:00")).astimezone().strftime("%Y-%m-%dT%H:%M:%S")
+    except ValueError:
+        return ts[:19]
 
 
 def local_day(ts):
@@ -119,6 +132,14 @@ def read(path, first, last, seen):
                 continue
             if entry.get("isSidechain") or entry.get("isMeta") or entry.get("isCompactSummary"):
                 continue
+            # Newer logs say where a message came from; trust that over text prefixes. This also
+            # drops headless runs (promptSource "sdk"), including this job's own prompt.
+            source = entry.get("promptSource")
+            origin = (entry.get("origin") or {}).get("kind")
+            if source is not None and source not in ("typed", "queued"):
+                continue
+            if origin is not None and origin != "human":
+                continue
             day = local_day(entry.get("timestamp", ""))
             if not day or not (first <= day <= last):
                 continue
@@ -129,13 +150,15 @@ def read(path, first, last, seen):
             said = IMAGE_REF.sub("[image]", PASTE.sub("[pasted]", text)).strip()
             if ACK.match(said) and not pasted:
                 continue
-            key = hashlib.sha1((said + "|".join(pasted)).encode()).hexdigest()[:16]
-            if key in seen:  # a resumed session copies earlier messages into its new log
+            # The same words typed on another day are another hit; a resumed session copies earlier
+            # messages into its new log with their original timestamp, so those still match.
+            key = hashlib.sha1((entry.get("timestamp", "")[:19] + said + "|".join(pasted)).encode()).hexdigest()[:16]
+            if key in seen:
                 continue
             seen.add(key)
             out.append({
                 "id": key,
-                "at": entry.get("timestamp", "")[:19],
+                "at": local_time(entry.get("timestamp", "")),
                 "account": account_of(path),
                 "project": project_of(path),
                 "session": os.path.basename(path)[:-6],

@@ -133,6 +133,8 @@ def listed(env, short_id):
 
 
 def main():
+    if os.environ.get("LEARN_DRY_RUN") == "1":
+        sys.exit("Not started: the learning job is replaying a day (LEARN_DRY_RUN=1).")
     ap = argparse.ArgumentParser()
     ap.add_argument("--name", required=True)
     ap.add_argument("--brief", help="the handoff file the new session reads first")

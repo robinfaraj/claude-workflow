@@ -81,6 +81,15 @@ def test_session_cap_puts_customers_first():
         assert len(live) == 2
 
 
+def test_bad_items_are_skipped_and_answers_not_doubled():
+    with tempfile.TemporaryDirectory() as store:
+        c = {**complaint("m1", "2026-12-01"), "answer": "fixed", "proven": False}
+        merge(store, "2026-12-01", [c, {"id": "z", "kind": "taste"}, {"id": "y"}])
+        merge(store, "2026-12-01", [c])
+        data = json.load(open(os.path.join(store, "themes.json")))
+        assert len(data["complaints"]["acme | ads not live after publish"]["answers"]) == 1
+
+
 if __name__ == "__main__":
     tests = [v for k, v in sorted(globals().items()) if k.startswith("test_")]
     for test in tests:

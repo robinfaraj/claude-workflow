@@ -79,7 +79,7 @@ git clone https://github.com/robinfaraj/claude-workflow ~/projects/claude-workfl
 It improves itself. `learn-from-corrections` runs every night from launchd (install once with `skills/learn-from-corrections/scripts/install.sh`): it reads the day's messages from every local Claude account, sorts each correction, and routes it.
 
 - **Wrong in every case** (`transition: all`, a one-off spinner, a missing loading state): a session adds a check that fails, in the repo where it happened, through that repo's PR flow. The check's message says why and what good looks like.
-- **Taste**: an example or a value in a private taste profile (`~/.claude/taste/core.md`, loaded at session start by a hook of your own; detail per area in `areas/`). Values carry their reason and where they flip, never bare rules.
+- **Taste**: an example or a value in a private taste profile (`~/.claude/taste/core.md`, loaded at the start of every session by a hook `install.sh` adds to each local account; detail per area in `areas/`). Values carry their reason and where they flip, never bare rules.
 - **One-off**: nothing.
 
 Repeats are counted (`scripts/themes.py`, every threshold in one place). A theme that comes back after its entry was written moves to a stronger layer: example, value, a row the review agents check, a failing check. Entries nobody needed for 90 days are archived. A customer reporting the same job failing twice starts a session that looks for the shared cause. A weekly summary goes to you; everything is one git commit in the private store, so any of it can be reverted.

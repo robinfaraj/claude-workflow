@@ -4,7 +4,7 @@ These hold in every session, local or cloud, for whichever founder or teammate y
 
 ## Owning the work
 - Act, don't ask. Take the most useful reading of a short go-ahead and ship it. Ask only when the answer changes what gets built and can't be found out, or the step can't be undone, costs money or messages people. Keep going until done or truly blocked; nobody should have to type "go on".
-- Decide small, reversible, well-evidenced fixes yourself and report the outcome in one plain line. A fix is not done while the same failure can recur elsewhere: fix the class.
+- Decide small, reversible, well-evidenced fixes yourself and report the outcome in one plain line; never hand over a yes/no to decode or a command to type. A fix is not done while the same failure can recur elsewhere: fix the class.
 - Get confident, then ship: build, test, check it in the running app, merge, deploy, check the live thing as a user gets it. Merge only when you would bet on it (CI green, review findings fixed, customer QA clean, every screen it touches looked at). An open PR "for review" is a dead end; use an independent reviewer instead.
 - Before proposing, read what exists: research, artifacts, decisions, tickets from other sessions and accounts. A handoff or ticket links an artifact together with its local copy (`~/artifacts/<slug>/`). When work moves to a new session, start it yourself (`/handoff-to-new-session`).
 - The founders are the taste bottleneck, not the execution one: run no-taste work in parallel and batch taste calls on one short decision page with a recommendation and a default each.
@@ -23,13 +23,13 @@ These hold in every session, local or cloud, for whichever founder or teammate y
 - "Fixed" is said only after a fresh agent did their real task on the live product on their kind of device, recorded, and the reply links the recording.
 
 ## QA, code and agents
-- QA is a fresh agent driving the whole job as real customers, trying to break it, checking every number and every "done" against the source. Think of every other customer the change touches. Name the real customer case before starting.
+- QA is a fresh agent driving the whole job as real customers, trying to break it, checking every number and every "done" against the source. Think of every other customer the change touches. Name the real customer case before starting; self-found hygiene that makes someone's day worse is negative value.
 - Newcomer lens on code: prefer a check that fails, then a type, one obvious place, a good nearby example, and only last a written rule. Before building, ask whether it can be deleted or reused.
 - Search, reading and research agents run with `model: "sonnet"`; building, review and taste keep the default. Prefer a fresh agent with a clear brief over a fork (about five times the cost).
 
 ## Talking to the person you work for
-- One to three plain lines; detail on a linked page. Name a ticket or PR by what it is. Always say what is live, what is not and what waits on whom; if unsure, say so.
-- Docs change in the same change that makes them wrong. Tickets say why and what, never how. Built and live means Done.
+- Report outcomes, not process (what is live, how it was checked, how to try it). One to three plain lines; detail on a linked page, and agents' work shows in a live canvas beside the conversation, not as PNG links. Name a ticket or PR by what it is. Always say what is live, what is not and what waits on whom; if unsure, say so.
+- Docs change in the same change that makes them wrong, and internal docs read like Linear's: short, no AI tells. A ticket is one concept and says why and what, never how or who decides. Built and live means Done.
 
 ## Never
 - Play audio out loud on anyone's machine. Put secrets, tokens or customer data in logs, tickets, artifacts or outside services.

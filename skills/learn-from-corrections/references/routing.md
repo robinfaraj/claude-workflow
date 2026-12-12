@@ -14,7 +14,7 @@ A mistake a machine can find in the code or the output without judgement, and th
 
 ## complaint
 A customer's report pasted in (Slack, email, a call transcript) that something doesn't work, or the person relaying one ("X says publishing still doesn't work").
-- `complaint`: `<customer> | <the job they could not do>`, in the customer's terms ("niall | ads are not live after Ada publishes them"). Reuse an existing key when it is the same job failing, however differently it is described; the point is to see that it came back.
+- `complaint`: `<customer> | <the job they could not do>`, in the customer's terms ("acme | ads are not live after the agent publishes them"). Reuse an existing key when it is the same job failing, however differently it is described; the point is to see that it came back.
 - `customer`, `problem`, `repo` as above.
 - When the message also shows what we told the customer ("fixed", "it was a misunderstanding", "not a bug"), put it in `answer` and set `proven` to true only if the person or a session had done the customer's own task on the live product and shown it.
 
@@ -28,7 +28,7 @@ Secrets, tokens, customer personal data beyond a first name and company, and any
 
 - **add** — write the idea where it belongs: as an example under the closest value in `core.md`, or in the area file (`areas/copy.md`, `motion.md`, `waiting.md`, `stores.md`, `ads.md`, `process.md`; make one only if none fits). An example is one line: the situation, what he said, what good looks like. Then `themes.py record <theme> --layer example --entry <file>#<heading> --date <the night>`.
 - **promote** — the example didn't prevent repeats. Make it a value in `core.md`: what he cares about, why, where it applies and where it doesn't, one example. If a value already says it, rewrite that value so it would have changed the outcome; don't add a second one. `record --layer value`.
-- **reviewer** — prose didn't prevent repeats. Add a row to the review agents' ledger in the repo where it happened (`docs/qa/founder-catches.md` in Tinkers): what was seen, the rule, how to check it. That goes through the repo's own PR flow, so start a session for it like a check. `record --layer reviewer`.
+- **reviewer** — prose didn't prevent repeats. Add a row to the review agents' ledger in the repo where it happened (for example `docs/qa/founder-catches.md`): what was seen, the rule, how to check it. That goes through the repo's own PR flow, so start a session for it like a check. `record --layer reviewer`.
 - **check** — start a session (see nightly.md) that adds a test, lint rule or hook to `repo`. Its error message says why it matters and what good looks like. It must fail on the real past mistake before the fix. `record --layer check` once the session is started.
 - **shared-cause** — start the shared-cause session (see nightly.md), then `themes.py started <key> --session <name> --date <the night>`.
 - **archive** (from `prune`) — move the entry's text to `archive.md` with the date and reason, `record --layer archived`.
