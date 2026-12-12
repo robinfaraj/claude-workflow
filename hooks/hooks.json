@@ -9,6 +9,18 @@
           }
         ]
       }
+    ],
+    "PreToolUse": [
+      {
+        "matcher": "mcp__.*(slack|Slack).*(send_message|send_message_draft|schedule_message)|mcp__.*(gmail|Gmail).*(send|draft)",
+        "hooks": [
+          {
+            "type": "command",
+            "command": "python3 \"${CLAUDE_PLUGIN_ROOT}/hooks/claim-check.py\"",
+            "timeout": 10
+          }
+        ]
+      }
     ]
   }
 }
