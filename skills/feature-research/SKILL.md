@@ -5,7 +5,7 @@ description: How the founders research and design a feature, flow or concept bef
 
 # Feature research
 
-This is a workflow, not a rule list: how a founder drove a real feature from question to clickable prototype (Tinkers' coached setup, 30 Nov 2026), so every session does the same without being told. The bar and its vocabulary are in `product-ux-standard` (`SKILL.md`, `vocabulary.md`). If the project has its own `feature-research` skill, read it too; it names the project's sources.
+This is a workflow, not a rule list: how a founder drove a real feature from question to clickable prototype (Tinkers' coached setup, 30 Nov 2026), so every session does the same without being told. The bar and its vocabulary are in `product-ux-standard` (its SKILL.md and its vocabulary reference). If the project has its own `feature-research` skill, read it too; it names the project's sources.
 
 1. **What is already true.** Tickets, decision records, earlier research and artifacts, approved designs, the code. Then what actually reaches users: built is not live, so check flags, allow-lists and rollouts. Then real usage (analytics, read-only production counts) and the manual work it would replace (the team's own action logs).
 2. **The users, in their own words.** Calls, support threads, chat channels, reviews. How expert they really are, and the spread: knowing the tool is not the same as knowing their own numbers. How the team helps them by hand today is often the spec. Keep quotes with who said them; run this in a background subagent.

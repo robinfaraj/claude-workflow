@@ -13,7 +13,8 @@ A working method for Claude Code, as commands. Each one replaces something that 
 | `/handoff-to-new-session` | Writes a one-page brief, starts the next session on it in the background (on the account with room) and checks it runs. Nobody types a command. |
 | `/work-overnight <goal>` | Unattended run: plan and blockers up front, then a morning report. |
 | `/review-code-quality <area>` | Codebase review from evidence, ending in checks and types, not more rules. |
-| `/improve-workflow-commands` | Reads recent prompt history and proposes improvements to these commands. Only runs when typed. |
+| `learn-from-corrections` | The nightly job: learns from what you correct, across every local account, by itself. See below. |
+| `fix-as-the-customer` | Loads on its own when a customer says something doesn't work: reproduce on their setup first, find the shared cause on a second report, "fixed" only with a recording of their task done on live. |
 
 ## Role agents
 
@@ -31,7 +32,7 @@ The working agreement runs the CPO and CTO before any non-trivial build, then cu
 
 ## Always on
 
-Installed as a plugin, `taste.md` is loaded at the start of every session by a SessionStart hook: how to own the work, the UI and copy bar, QA before done. It is how a cloud session or Claude in Slack gets the same guidance as a local one. A repo turns it on for every session by listing the marketplace and plugin in its `.claude/settings.json`:
+Installed as a plugin, `taste.md` is loaded at the start of every session by a SessionStart hook: a one-page core (how to own the work, the gate, customer reports, QA). The UI and copy bar loads with `product-ux-standard` when screen work comes up. A PreToolUse hook (`hooks/claim-check.py`) refuses a Slack or email message that tells someone it is fixed without a link to the proof. It is how a cloud session or Claude in Slack gets the same guidance as a local one. A repo turns it on for every session by listing the marketplace and plugin in its `.claude/settings.json`:
 
 ```json
 {
@@ -75,6 +76,14 @@ git clone https://github.com/robinfaraj/claude-workflow ~/projects/claude-workfl
 
 ## Improving it
 
-Run `/improve-workflow-commands` every week or two. It looks at what was typed right after each command ran (that is what the command missed), at phrases still typed by hand, and at corrections, then proposes at most five edits. Accepted edits are committed here with a changelog line.
+It improves itself. `learn-from-corrections` runs every night from launchd (install once with `skills/learn-from-corrections/scripts/install.sh`): it reads the day's messages from every local Claude account, sorts each correction, and routes it.
 
-Commands are short on purpose: under about 400 words each. A line that did not change behaviour gets deleted, not explained further.
+- **Wrong in every case** (`transition: all`, a one-off spinner, a missing loading state): a session adds a check that fails, in the repo where it happened, through that repo's PR flow. The check's message says why and what good looks like.
+- **Taste**: an example or a value in a private taste profile (`~/.claude/taste/core.md`, loaded at the start of every session by a hook `install.sh` adds to each local account; detail per area in `areas/`). Values carry their reason and where they flip, never bare rules.
+- **One-off**: nothing.
+
+Repeats are counted (`scripts/themes.py`, every threshold in one place). A theme that comes back after its entry was written moves to a stronger layer: example, value, a row the review agents check, a failing check. Entries nobody needed for 90 days are archived. A customer reporting the same job failing twice starts a session that looks for the shared cause. A weekly summary goes to you; everything is one git commit in the private store, so any of it can be reverted.
+
+Your corrections and taste never enter this repo: it holds only the mechanism.
+
+Every file here stays short: a skill is a SKILL.md under about 400 words with detail in `references/` that loads only when that work comes up. A line that did not change behaviour gets deleted, not explained further.
