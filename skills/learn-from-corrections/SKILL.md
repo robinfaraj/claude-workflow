@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 # Learn from corrections
 
-Runs every night at 03:30 from launchd and needs nobody. `scripts/install.sh` sets up the store, the job, and a SessionStart hook in every local account that loads `core.md` (and a `FAILED` note when the last night failed). By hand: `scripts/nightly.sh [YYYY-MM-DD]` (default yesterday).
+Runs every night at 03:30 from launchd and needs nobody: it uses the first local account that is signed in and has usage left. `scripts/install.sh` sets up the store, the job, and a SessionStart hook in every local account that loads `core.md` (and a `FAILED` note when the last night failed). By hand: `scripts/nightly.sh [YYYY-MM-DD]` (default yesterday).
 
 The person's taste and corrections stay private, in the store (`~/.claude/taste/`, its own git repo): `core.md` (the one-page profile every session loads), `areas/*.md` (detail per area, loaded only when that work comes up), `themes.json` (what repeats), `log/`, `weekly/`. This repo holds only the mechanism.
 

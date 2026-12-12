@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.16.1
+
+- The nightly learning job runs on the first local account that is signed in and has usage left, starting with `account` in its config. The first real night found the main account signed out and three others at their weekly limit; it now moves on instead of failing.
+
 ## 0.16.0
 - `learn-from-corrections`: a nightly launchd job that learns from what the person corrects, across every local account, without anyone running it. It extracts the day's messages (secrets masked), a headless session sorts each one (wrong in every case → a check through the repo's PR flow; taste → a private taste profile; one-off → nothing), and `themes.py` counts repeats and moves a theme that keeps coming back to a stronger layer (example → value → reviewer row → failing check). Entries nobody needed for 90 days are archived. Weekly summary. The person's taste lives in a private store, never here. Replaces `/improve-workflow-commands`, which ran 0 times in 40 days.
 - `fix-as-the-customer` skill and `hooks/claim-check.py`: a customer's "it doesn't work" is reproduced on their kind of setup before anyone replies; a second report of the same job starts a shared-cause session (the nightly job does it by itself); "fixed" only after a fresh agent did their real task on the live product on their kind of device, recorded. The hook refuses a Slack or email message that says fixed, live, "should show", "a misunderstanding" and the like without a link to the proof. Built from a customer who reported a publish problem four times after being told it worked; it blocks all three of the real replies he got.
