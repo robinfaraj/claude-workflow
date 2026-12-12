@@ -5,7 +5,8 @@
 # config.json there may name "account": the Claude config dir the headless run uses.
 # LEARN_DRY_RUN=1 replays a day: briefs are written, no session is started and nothing is sent.
 set -u
-SKILL="${0:A:h:h}"
+SELF="${0:A}"
+SKILL="${SELF:h:h}"
 STORE="${LEARN_STORE:-$HOME/.claude/taste}"
 DATE="${1:-$(date -v-1d +%F)}"
 CLAUDE="${CLAUDE_BIN:-$HOME/.local/bin/claude}"
@@ -31,7 +32,8 @@ trap 'rm -rf "$LOCK"' EXIT
 
 RUNLOG="$STORE/log/$DATE.run.log"
 fail() {  # A failure must be seen: the store's FAILED note is shown at the start of every session.
-  echo "The nightly learning job failed for $DATE: $1 (log: $RUNLOG)" > "$STORE/FAILED"
+  LAST=$(grep -v '^==' "$RUNLOG" 2>/dev/null | tail -1)
+  echo "The nightly learning job failed for $DATE: $1. Last line: ${LAST:-none} (log: $RUNLOG). Run it again with: $SELF $DATE" > "$STORE/FAILED"
   echo "FAILED: $1" >> "$RUNLOG"
   exit 1
 }
@@ -59,7 +61,7 @@ PY
   "$CLAUDE" -p "$(fill "$SKILL/references/nightly.md")" --permission-mode bypassPermissions \
       --strict-mcp-config --mcp-config '{"mcpServers":{}}' \
       --add-dir "$SKILL" --add-dir "$SKILL/../handoff-to-new-session" --output-format text \
-    || fail "the headless run exited with an error (is the account logged in?)"
+    || fail "the headless run stopped with an error"
   git -C "$STORE" log -1 --format=%s | grep -q "$DATE" || fail "the run ended without committing $DATE"
 
   # The weekly summary is sent by a second run that can use one tool: a Slack message.
