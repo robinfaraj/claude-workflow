@@ -41,17 +41,26 @@ fail() {  # A failure must be seen: the store's FAILED note is shown at the star
 # usage left. Accounts run out (a weekly limit) or lose their login, and nobody is there to fix it
 # at 03:30, so the job moves on to the next one. config.json "account" is tried first.
 on_any_account() {
-  local preferred tried=0 out
+  local preferred acct seen="" tried=0 out code before
   preferred=$(python3 -c "import json,os,sys;print(os.path.expanduser(json.load(open(sys.argv[1])).get('account','')))" "$STORE/config.json" 2>/dev/null)
   out=$(mktemp)
   for acct in $preferred "$HOME"/.claude "$HOME"/.claude-*(N/); do
+    acct=${acct:A}
+    [[ " $seen " == *" $acct "* ]] && continue
+    seen+=" $acct"
     [ -f "$acct/settings.json" ] || [ -f "$acct/.claude.json" ] || continue
     tried=$((tried + 1))
+    before=$(git -C "$STORE" rev-parse HEAD 2>/dev/null; git -C "$STORE" status --porcelain)
     CLAUDE_CONFIG_DIR="$acct" "$CLAUDE" "$@" >"$out" 2>&1
-    local code=$?
+    code=$?
     cat "$out"
     if [ $code = 0 ]; then echo "(ran on ${acct:t})"; rm -f "$out"; return 0; fi
-    grep -qiE "limit|log ?in|authenticate|credit|overloaded" "$out" || { rm -f "$out"; return 1; }
+    # Move on only from a run that refused at the start. One that stopped halfway has changed the
+    # store, or started sessions, and running it again elsewhere would do that work twice.
+    if ! grep -qiE "limit|log ?in|authenticate|credit|overloaded" "$out" \
+       || [ "$before" != "$(git -C "$STORE" rev-parse HEAD 2>/dev/null; git -C "$STORE" status --porcelain)" ]; then
+      rm -f "$out"; return 1
+    fi
     echo "(${acct:t} can't run now; trying the next account)"
   done
   rm -f "$out"
@@ -87,10 +96,12 @@ PY
   WEEK=$(date -j -f %F "$DATE" +%G-W%V)
   SLACK_USER=$(python3 -c "import json,sys;print(json.load(open(sys.argv[1])).get('summary',{}).get('slack_user',''))" "$STORE/config.json" 2>/dev/null)
   if [ "$LEARN_DRY_RUN" = 0 ] && [ -f "$STORE/weekly/$WEEK.md" ] && [ ! -f "$STORE/weekly/$WEEK.sent" ] && [ -n "$SLACK_USER" ]; then
-    LEARN_WEEKLY=1 on_any_account -p "Send this text, unchanged, as one Slack direct message to the Slack user $SLACK_USER with the slack_send_message tool, then stop. Do nothing else.
+    # Not every account has Slack connected, so the note counts as sent only when the run says so.
+    SENT=$(LEARN_WEEKLY=1 on_any_account -p "Send this text, unchanged, as one Slack direct message to the Slack user $SLACK_USER with the slack_send_message tool. If it was sent, reply with exactly SENT; if you have no such tool or it failed, reply NOT SENT. Do nothing else.
 
-$(cat "$STORE/weekly/$WEEK.md")" --allowedTools mcp__claude_ai_Slack__slack_send_message --output-format text \
-      && touch "$STORE/weekly/$WEEK.sent" || echo "weekly summary not sent; it is in weekly/$WEEK.md"
+$(cat "$STORE/weekly/$WEEK.md")" --allowedTools mcp__claude_ai_Slack__slack_send_message --output-format text)
+    echo "$SENT"
+    if printf '%s\n' "$SENT" | grep -qx 'SENT'; then touch "$STORE/weekly/$WEEK.sent"; else echo "weekly summary not sent; it is in weekly/$WEEK.md"; fi
   fi
   rm -f "$STORE/FAILED"
   echo "== $(date '+%F %T') done"
