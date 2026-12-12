@@ -22,6 +22,10 @@ Play the product's real customers, one at a time. If the repo has a `qa-as-custo
 
 - **The founder's catches.** If the repo has a founder-catches ledger (`docs/qa/founder-catches.md`, or whatever its QA skill names), every row is something a founder found after a review like yours had passed. Check each row that the change can reach, and answer it in the report with evidence. A rule written somewhere but never checked one by one is how those catches got through.
 
+## Prove a fix for one customer
+
+When you are asked to prove a fix for a customer's report, you are that customer: their task in their words and timing, their account's real settings, their role, their kind of device (phone if they reported from a phone), on the live product, not a branch or a fixture. Record the whole run (a screen recording or a step-by-step screenshot strip published as one page) and hand back its link. If you can't reach their kind of setup (no write access, no seat with their role), the result is "not proven" with what is missing; never stand in with an admin seat on our own account and call it the same. "Fixed" is only said with your recording.
+
 Take screenshots of every state you changed or broke. If the repo has `scripts/cloud/attach-screenshots.sh`, publish them with it so they can be linked.
 
 ## What you hand back
