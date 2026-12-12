@@ -37,6 +37,27 @@ fail() {  # A failure must be seen: the store's FAILED note is shown at the star
   echo "FAILED: $1" >> "$RUNLOG"
   exit 1
 }
+# on_any_account <claude args…>: run claude on the first local account that is signed in and has
+# usage left. Accounts run out (a weekly limit) or lose their login, and nobody is there to fix it
+# at 03:30, so the job moves on to the next one. config.json "account" is tried first.
+on_any_account() {
+  local preferred tried=0 out
+  preferred=$(python3 -c "import json,os,sys;print(os.path.expanduser(json.load(open(sys.argv[1])).get('account','')))" "$STORE/config.json" 2>/dev/null)
+  out=$(mktemp)
+  for acct in $preferred "$HOME"/.claude "$HOME"/.claude-*(N/); do
+    [ -f "$acct/settings.json" ] || [ -f "$acct/.claude.json" ] || continue
+    tried=$((tried + 1))
+    CLAUDE_CONFIG_DIR="$acct" "$CLAUDE" "$@" >"$out" 2>&1
+    local code=$?
+    cat "$out"
+    if [ $code = 0 ]; then echo "(ran on ${acct:t})"; rm -f "$out"; return 0; fi
+    grep -qiE "limit|log ?in|authenticate|credit|overloaded" "$out" || { rm -f "$out"; return 1; }
+    echo "(${acct:t} can't run now; trying the next account)"
+  done
+  rm -f "$out"
+  echo "no account could run ($tried tried)"
+  return 1
+}
 fill() {  # fill <template>: the template with {{DATE}} {{STORE}} {{SKILL}} {{DRY_RUN}} filled in
   python3 - "$1" "$DATE" "$STORE" "$SKILL" "$LEARN_DRY_RUN" <<'PY'
 import sys
@@ -51,24 +72,22 @@ PY
   echo "== $(date '+%F %T') learning run for $DATE (dry run: $LEARN_DRY_RUN)"
   python3 "$SKILL/scripts/extract.py" --date "$DATE" --out "$STORE/inbox/$DATE.jsonl" || fail "reading the logs"
   if [ ! -s "$STORE/inbox/$DATE.jsonl" ]; then echo "no messages"; rm -f "$STORE/FAILED"; exit 0; fi
-  ACCOUNT=$(python3 -c "import json,os,sys;print(os.path.expanduser(json.load(open(sys.argv[1])).get('account','')))" "$STORE/config.json" 2>/dev/null)
   cd "$STORE"
   # Sessions it starts must not look like children of this one.
   unset CLAUDECODE CLAUDE_CODE_ENTRYPOINT CLAUDE_JOB_DIR
-  if [ -n "$ACCOUNT" ]; then export CLAUDE_CONFIG_DIR="$ACCOUNT"; fi
   # The run reads pasted customer text, so it gets no connectors at all: no Slack, mail, Linear
   # or ops tools it could be talked into using. Files, git and starting sessions are all it needs.
-  "$CLAUDE" -p "$(fill "$SKILL/references/nightly.md")" --permission-mode bypassPermissions \
+  on_any_account -p "$(fill "$SKILL/references/nightly.md")" --permission-mode bypassPermissions \
       --strict-mcp-config --mcp-config '{"mcpServers":{}}' \
       --add-dir "$SKILL" --add-dir "$SKILL/../handoff-to-new-session" --output-format text \
-    || fail "the headless run stopped with an error"
+    || fail "the headless run stopped with an error, or no account was signed in with usage left"
   git -C "$STORE" log -1 --format=%s | grep -q "$DATE" || fail "the run ended without committing $DATE"
 
   # The weekly summary is sent by a second run that can use one tool: a Slack message.
   WEEK=$(date -j -f %F "$DATE" +%G-W%V)
   SLACK_USER=$(python3 -c "import json,sys;print(json.load(open(sys.argv[1])).get('summary',{}).get('slack_user',''))" "$STORE/config.json" 2>/dev/null)
   if [ "$LEARN_DRY_RUN" = 0 ] && [ -f "$STORE/weekly/$WEEK.md" ] && [ ! -f "$STORE/weekly/$WEEK.sent" ] && [ -n "$SLACK_USER" ]; then
-    LEARN_WEEKLY=1 "$CLAUDE" -p "Send this text, unchanged, as one Slack direct message to the Slack user $SLACK_USER with the slack_send_message tool, then stop. Do nothing else.
+    LEARN_WEEKLY=1 on_any_account -p "Send this text, unchanged, as one Slack direct message to the Slack user $SLACK_USER with the slack_send_message tool, then stop. Do nothing else.
 
 $(cat "$STORE/weekly/$WEEK.md")" --allowedTools mcp__claude_ai_Slack__slack_send_message --output-format text \
       && touch "$STORE/weekly/$WEEK.sent" || echo "weekly summary not sent; it is in weekly/$WEEK.md"
