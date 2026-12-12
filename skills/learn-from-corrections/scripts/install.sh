@@ -23,10 +23,14 @@ mkdir -p "$STORE"/{inbox,log,briefs,weekly,areas}
 }
 JSON
 # Each account's settings get one SessionStart hook; a settings file shared by link is edited once.
-python3 - "$STORE" "$HOME"/.claude/settings.json "$HOME"/.claude-*/settings.json <<'PY'
+python3 - "$STORE" "$HOME"/.claude/settings.json "$HOME"/.claude-*/settings.json(N) <<'PY'
 import json, os, sys
 store, files = sys.argv[1], sys.argv[2:]
 command = f'cat "{store}/core.md" "{store}/FAILED" 2>/dev/null || true'
+if not os.path.exists(files[0]):  # ~/.claude/settings.json: every install has this account
+    os.makedirs(os.path.dirname(files[0]), exist_ok=True)
+    with open(files[0], "w") as fh:
+        fh.write("{}\n")
 for path in sorted({os.path.realpath(f) for f in files if os.path.exists(f)}):
     settings = json.load(open(path))
     starts = settings.setdefault("hooks", {}).setdefault("SessionStart", [])

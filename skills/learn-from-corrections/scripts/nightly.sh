@@ -32,8 +32,8 @@ trap 'rm -rf "$LOCK"' EXIT
 
 RUNLOG="$STORE/log/$DATE.run.log"
 fail() {  # A failure must be seen: the store's FAILED note is shown at the start of every session.
-  LAST=$(grep -v '^==' "$RUNLOG" 2>/dev/null | tail -1)
-  echo "The nightly learning job failed for $DATE: $1. Last line: ${LAST:-none} (log: $RUNLOG). Run it again with: $SELF $DATE" > "$STORE/FAILED"
+  # Only the step and the rerun command: the log's lines can quote pasted text, and this note is shown in every session.
+  echo "The nightly learning job failed for $DATE: $1 (details in $RUNLOG). Run it again with: $SELF $DATE" > "$STORE/FAILED"
   echo "FAILED: $1" >> "$RUNLOG"
   exit 1
 }
