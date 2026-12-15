@@ -1,5 +1,12 @@
 # Changelog
 
+## 0.16.3
+
+- The catch-up counts from the day the store was made, so a store whose very first night fails still retries it.
+- A Saturday counts as done only once its weekly summary is written too; a rerun of such a day writes only the summary.
+- A dry run needs a date and its own store, so a replay can never mark real days as done.
+- Stopping a night stops the day it is running and the Claude run under it, so the next night can't run the same day twice.
+
 ## 0.16.2
 
 - A night the learning job could not finish is no longer lost. Each run does every day of the last week that has no log yet, oldest first, and stops at the first that fails; the failure note stays until that day is done. Before, a failed day was skipped for good, and the next quiet night deleted its note. A day with no messages now leaves a log too.
