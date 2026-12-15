@@ -1,6 +1,8 @@
 #!/bin/zsh
-# One night of learning: extract yesterday's messages, then a headless session sorts and acts.
-#   nightly.sh [YYYY-MM-DD]   (default: yesterday)
+# One night of learning: extract a day's messages, then a headless session sorts and acts.
+#   nightly.sh                every day of the last week that has no log yet, oldest first
+#   nightly.sh YYYY-MM-DD     that one day
+# A day that failed (no account had usage left, the Mac was off) is tried again the next night.
 # The store (default ~/.claude/taste, override with LEARN_STORE) is private and its own git repo.
 # config.json there may name "account": the Claude config dir the headless run uses.
 # LEARN_DRY_RUN=1 replays a day: briefs are written, no session is started and nothing is sent.
@@ -8,7 +10,7 @@ set -u
 SELF="${0:A}"
 SKILL="${SELF:h:h}"
 STORE="${LEARN_STORE:-$HOME/.claude/taste}"
-DATE="${1:-$(date -v-1d +%F)}"
+DATE="${1:-}"
 CLAUDE="${CLAUDE_BIN:-$HOME/.local/bin/claude}"
 export LEARN_DRY_RUN="${LEARN_DRY_RUN:-0}"
 mkdir -p "$STORE"/{inbox,log,briefs,weekly,areas}
@@ -18,8 +20,9 @@ grep -qx 'inbox/\*.jsonl' "$STORE/.gitignore" 2>/dev/null || printf '*.run.log\n
 find "$STORE/inbox" -name '*.jsonl' -mtime +14 -delete 2>/dev/null
 
 # One run at a time. A lock left by a killed run is taken over once its process is gone.
+# A day run by the catch-up loop below shares that loop's lock.
 LOCK="$STORE/.nightly.lock"
-if ! mkdir "$LOCK" 2>/dev/null; then
+if [ -n "${LEARN_ONE_DAY:-}" ]; then :; elif ! mkdir "$LOCK" 2>/dev/null; then
   OWNER=$(cat "$LOCK/pid" 2>/dev/null)
   if [ -n "$OWNER" ] && kill -0 "$OWNER" 2>/dev/null; then
     echo "$(date '+%F %T') run $OWNER is still going; stopping" >&2
@@ -27,13 +30,30 @@ if ! mkdir "$LOCK" 2>/dev/null; then
   fi
   echo "$(date '+%F %T') taking over a stale lock from ${OWNER:-an unknown run}" >&2
 fi
-echo $$ > "$LOCK/pid"
-trap 'rm -rf "$LOCK"' EXIT
+if [ -z "${LEARN_ONE_DAY:-}" ]; then
+  echo $$ > "$LOCK/pid"
+  trap 'rm -rf "$LOCK"' EXIT
+fi
+
+# Without a date: every day of the last week with no log yet, from the store's first day on,
+# oldest first because repeats are counted in order. It stops at the first failure, which keeps
+# its FAILED note; the note goes only when nothing is left.
+if [ -z "$DATE" ]; then
+  FIRST=$(git -C "$STORE" ls-files log 2>/dev/null | grep -oE '[0-9]{4}-[0-9]{2}-[0-9]{2}\.md$' | sort | head -1 | cut -c1-10)
+  for back in 7 6 5 4 3 2 1; do
+    DAY=$(date -v-${back}d +%F)
+    if [ -z "$FIRST" ]; then [ $back = 1 ] || continue; else [[ "$DAY" < "$FIRST" ]] && continue; fi
+    [ -n "$(git -C "$STORE" ls-files "log/$DAY.md")" ] && continue
+    LEARN_ONE_DAY=1 zsh "$SELF" "$DAY" || exit 1
+  done
+  rm -f "$STORE/FAILED"
+  exit 0
+fi
 
 RUNLOG="$STORE/log/$DATE.run.log"
 fail() {  # A failure must be seen: the store's FAILED note is shown at the start of every session.
   # Only the step and the rerun command: the log's lines can quote pasted text, and this note is shown in every session.
-  echo "The nightly learning job failed for $DATE: $1 (details in $RUNLOG). Run it again with: $SELF $DATE" > "$STORE/FAILED"
+  echo "The nightly learning job failed for $DATE: $1 (details in $RUNLOG). The next night tries it again; to run it now: $SELF $DATE" > "$STORE/FAILED"
   echo "FAILED: $1" >> "$RUNLOG"
   exit 1
 }
@@ -80,7 +100,13 @@ PY
 {
   echo "== $(date '+%F %T') learning run for $DATE (dry run: $LEARN_DRY_RUN)"
   python3 "$SKILL/scripts/extract.py" --date "$DATE" --out "$STORE/inbox/$DATE.jsonl" || fail "reading the logs"
-  if [ ! -s "$STORE/inbox/$DATE.jsonl" ]; then echo "no messages"; rm -f "$STORE/FAILED"; exit 0; fi
+  if [ ! -s "$STORE/inbox/$DATE.jsonl" ]; then
+    echo "no messages"
+    printf '# Learn: %s\n\nNo messages that day.\n' "$DATE" > "$STORE/log/$DATE.md"
+    git -C "$STORE" add "log/$DATE.md" && git -C "$STORE" commit -qm "learn: $DATE (no messages)"
+    [ -n "${LEARN_ONE_DAY:-}" ] || rm -f "$STORE/FAILED"
+    exit 0
+  fi
   cd "$STORE"
   # Sessions it starts must not look like children of this one.
   unset CLAUDECODE CLAUDE_CODE_ENTRYPOINT CLAUDE_JOB_DIR
@@ -90,7 +116,7 @@ PY
       --strict-mcp-config --mcp-config '{"mcpServers":{}}' \
       --add-dir "$SKILL" --add-dir "$SKILL/../handoff-to-new-session" --output-format text \
     || fail "the headless run stopped with an error, or no account was signed in with usage left"
-  git -C "$STORE" log -1 --format=%s | grep -q "$DATE" || fail "the run ended without committing $DATE"
+  [ -n "$(git -C "$STORE" ls-files "log/$DATE.md")" ] || fail "the run ended without committing log/$DATE.md"
 
   # The weekly summary is sent by a second run that can use one tool: a Slack message.
   WEEK=$(date -j -f %F "$DATE" +%G-W%V)
@@ -103,6 +129,6 @@ $(cat "$STORE/weekly/$WEEK.md")" --allowedTools mcp__claude_ai_Slack__slack_send
     echo "$SENT"
     if printf '%s\n' "$SENT" | grep -qx 'SENT'; then touch "$STORE/weekly/$WEEK.sent"; else echo "weekly summary not sent; it is in weekly/$WEEK.md"; fi
   fi
-  rm -f "$STORE/FAILED"
+  [ -n "${LEARN_ONE_DAY:-}" ] || rm -f "$STORE/FAILED"
   echo "== $(date '+%F %T') done"
 } >>"$RUNLOG" 2>&1
