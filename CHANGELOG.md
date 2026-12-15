@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.16.2
+
+- A night the learning job could not finish is no longer lost. Each run does every day of the last week that has no log yet, oldest first, and stops at the first that fails; the failure note stays until that day is done. Before, a failed day was skipped for good, and the next quiet night deleted its note. A day with no messages now leaves a log too.
+
 ## 0.16.1
 
 - The nightly learning job runs on the first local account that is signed in and has usage left, starting with `account` in its config. The first real night found the main account signed out and three others at their weekly limit; it now moves on instead of failing.
