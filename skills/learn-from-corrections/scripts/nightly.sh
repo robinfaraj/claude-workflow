@@ -23,6 +23,7 @@ mkdir -p "$STORE"/{inbox,log,briefs,weekly,areas}
 [ -d "$STORE/.git" ] || git -C "$STORE" init -q
 # The raw day stays out of git and is kept two weeks: it can hold things nobody meant to keep.
 grep -qx 'inbox/\*.jsonl' "$STORE/.gitignore" 2>/dev/null || printf '*.run.log\n.nightly.lock/\ninbox/*.jsonl\nFAILED\n' >> "$STORE/.gitignore"
+grep -qx 'weekly/\*.sent' "$STORE/.gitignore" 2>/dev/null || printf 'weekly/*.sent\n' >> "$STORE/.gitignore"
 find "$STORE/inbox" -name '*.jsonl' -mtime +14 -delete 2>/dev/null
 # The first commit dates the store, so the catch-up below knows which days are its own even
 # when the very first night fails.
@@ -43,6 +44,34 @@ if [ -z "${LEARN_ONE_DAY:-}" ]; then
   echo $$ > "$LOCK/pid"
   trap 'rm -rf "$LOCK"' EXIT
 fi
+
+# send_weeklies: every weekly summary of the last two weeks not yet sent goes to the person as a
+# Slack DM, from a run that may use that one tool. Not every account has Slack connected, so each
+# account is tried until one says it sent; one that says NOT SENT (or can't run) hands on to the
+# next. An unsent summary is tried again the next night.
+send_weeklies() {
+  local slack_user week acct seen="" out
+  [ "$LEARN_DRY_RUN" = 0 ] || return 0
+  slack_user=$(python3 -c "import json,sys;print(json.load(open(sys.argv[1])).get('summary',{}).get('slack_user',''))" "$STORE/config.json" 2>/dev/null)
+  [ -n "$slack_user" ] || return 0
+  for week in $(find "$STORE/weekly" -name '*-W*.md' -mtime -14 2>/dev/null | sort); do
+    [ -f "${week%.md}.sent" ] && continue
+    for acct in "$HOME"/.claude "$HOME"/.claude-*(N/); do
+      acct=${acct:A}
+      [[ " $seen " == *" $acct:${week:t} "* ]] && continue
+      seen+=" $acct:${week:t}"
+      [ -f "$acct/settings.json" ] || [ -f "$acct/.claude.json" ] || continue
+      out=$(cd "$STORE" && LEARN_WEEKLY=1 CLAUDE_CONFIG_DIR="$acct" "$CLAUDE" -p "Send this text, unchanged, as one Slack direct message to the Slack user $slack_user with the slack_send_message tool. If it was sent, reply with exactly SENT; if you have no such tool or it failed, reply with exactly NOT SENT. Do nothing else.
+
+$(cat "$week")" --allowedTools mcp__claude_ai_Slack__slack_send_message --output-format text 2>&1)
+      echo "weekly ${week:t} on ${acct:t}: $(printf '%s' "$out" | tail -1 | cut -c1-80)"
+      # A reply that says it was sent, in any wording, stops here: a second account would send it twice.
+      if printf '%s' "$out" | grep -qiw 'not sent'; then continue; fi
+      if printf '%s' "$out" | grep -qiw 'sent'; then touch "${week%.md}.sent"; break; fi
+    done
+    [ -f "${week%.md}.sent" ] || echo "weekly ${week:t} not sent; tried again next night"
+  done
+}
 
 # Without a date: every day of the last week with no log yet, from the store's first day on,
 # oldest first because repeats are counted in order. It stops at the first failure, which keeps
@@ -72,6 +101,7 @@ if [ -z "$DATE" ]; then
     wait $CHILD || exit 1
     echo $$ > "$LOCK/pid"
   done
+  send_weeklies >> "$STORE/log/weekly-send.run.log" 2>&1
   rm -f "$STORE/FAILED"
   exit 0
 fi
@@ -144,17 +174,7 @@ PY
     || fail "the headless run stopped with an error, or no account was signed in with usage left"
   [ -n "$(git -C "$STORE" ls-files "log/$DATE.md")" ] || fail "the run ended without committing log/$DATE.md"
 
-  # The weekly summary is sent by a second run that can use one tool: a Slack message.
-  WEEK=$(date -j -f %F "$DATE" +%G-W%V)
-  SLACK_USER=$(python3 -c "import json,sys;print(json.load(open(sys.argv[1])).get('summary',{}).get('slack_user',''))" "$STORE/config.json" 2>/dev/null)
-  if [ "$LEARN_DRY_RUN" = 0 ] && [ -f "$STORE/weekly/$WEEK.md" ] && [ ! -f "$STORE/weekly/$WEEK.sent" ] && [ -n "$SLACK_USER" ]; then
-    # Not every account has Slack connected, so the note counts as sent only when the run says so.
-    SENT=$(LEARN_WEEKLY=1 on_any_account -p "Send this text, unchanged, as one Slack direct message to the Slack user $SLACK_USER with the slack_send_message tool. If it was sent, reply with exactly SENT; if you have no such tool or it failed, reply NOT SENT. Do nothing else.
-
-$(cat "$STORE/weekly/$WEEK.md")" --allowedTools mcp__claude_ai_Slack__slack_send_message --output-format text)
-    echo "$SENT"
-    if printf '%s\n' "$SENT" | grep -qx 'SENT'; then touch "$STORE/weekly/$WEEK.sent"; else echo "weekly summary not sent; it is in weekly/$WEEK.md"; fi
-  fi
+  [ -n "${LEARN_ONE_DAY:-}" ] || send_weeklies
   [ -n "${LEARN_ONE_DAY:-}" ] || rm -f "$STORE/FAILED"
   echo "== $(date '+%F %T') done"
 } >>"$RUNLOG" 2>&1
