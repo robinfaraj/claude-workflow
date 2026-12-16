@@ -45,6 +45,27 @@ if [ -z "${LEARN_ONE_DAY:-}" ]; then
   trap 'rm -rf "$LOCK"' EXIT
 fi
 
+stop_tree() {  # the process and everything under it, so the claude run stops with its day
+  local kid
+  for kid in $(pgrep -P "$1"); do stop_tree "$kid"; done
+  kill -TERM "$1" 2>/dev/null
+}
+# run_capped <seconds> <command…>: a Claude run that hangs (a connector waiting for a sign-in nobody
+# gives at 03:30) is stopped after its time, so one account can never hold the night, and the lock
+# every later night, for good.
+run_capped() {
+  local secs=$1 pid dog code
+  shift
+  "$@" &
+  pid=$!
+  ( sleep "$secs"; echo "(stopped after ${secs}s)"; stop_tree "$pid" ) &
+  dog=$!
+  wait "$pid"
+  code=$?
+  stop_tree "$dog"
+  return $code
+}
+
 # send_weeklies: every weekly summary of the last two weeks not yet sent goes to the person as a
 # Slack DM, from a run that may use that one tool. Not every account has Slack connected, so each
 # account is tried until one says it sent; one that says NOT SENT (or can't run) hands on to the
@@ -61,7 +82,7 @@ send_weeklies() {
       [[ " $seen " == *" $acct:${week:t} "* ]] && continue
       seen+=" $acct:${week:t}"
       [ -f "$acct/settings.json" ] || [ -f "$acct/.claude.json" ] || continue
-      out=$(cd "$STORE" && LEARN_WEEKLY=1 CLAUDE_CONFIG_DIR="$acct" "$CLAUDE" -p "Send this text, unchanged, as one Slack direct message to the Slack user $slack_user with the slack_send_message tool. If it was sent, reply with exactly SENT; if you have no such tool or it failed, reply with exactly NOT SENT. Do nothing else.
+      out=$(cd "$STORE" && export LEARN_WEEKLY=1 CLAUDE_CONFIG_DIR="$acct" && run_capped "${LEARN_SEND_SECONDS:-180}" "$CLAUDE" -p "Send this text, unchanged, as one Slack direct message to the Slack user $slack_user with the slack_send_message tool. If it was sent, reply with exactly SENT; if you have no such tool or it failed, reply with exactly NOT SENT. Do nothing else.
 
 $(cat "$week")" --allowedTools mcp__claude_ai_Slack__slack_send_message --output-format text 2>&1)
       echo "weekly ${week:t} on ${acct:t}: $(printf '%s' "$out" | tail -1 | cut -c1-80)"
@@ -76,11 +97,6 @@ $(cat "$week")" --allowedTools mcp__claude_ai_Slack__slack_send_message --output
 # Without a date: every day of the last week with no log yet, from the store's first day on,
 # oldest first because repeats are counted in order. It stops at the first failure, which keeps
 # its FAILED note; the note goes only when nothing is left.
-stop_tree() {  # the process and everything under it, so the claude run stops with its day
-  local kid
-  for kid in $(pgrep -P "$1"); do stop_tree "$kid"; done
-  kill -TERM "$1" 2>/dev/null
-}
 if [ -z "$DATE" ]; then
   CREATED=$(git -C "$STORE" log --reverse --format=%ad --date=short | head -1)
   FIRST=$(date -j -v-1d -f %F "$CREATED" +%F)
@@ -127,13 +143,13 @@ on_any_account() {
     [ -f "$acct/settings.json" ] || [ -f "$acct/.claude.json" ] || continue
     tried=$((tried + 1))
     before=$(git -C "$STORE" rev-parse HEAD 2>/dev/null; git -C "$STORE" status --porcelain)
-    CLAUDE_CONFIG_DIR="$acct" "$CLAUDE" "$@" >"$out" 2>&1
+    ( export CLAUDE_CONFIG_DIR="$acct"; run_capped "${LEARN_DAY_SECONDS:-2700}" "$CLAUDE" "$@" ) >"$out" 2>&1
     code=$?
     cat "$out"
     if [ $code = 0 ]; then echo "(ran on ${acct:t})"; rm -f "$out"; return 0; fi
     # Move on only from a run that refused at the start. One that stopped halfway has changed the
     # store, or started sessions, and running it again elsewhere would do that work twice.
-    if ! grep -qiE "limit|log ?in|authenticate|credit|overloaded" "$out" \
+    if ! grep -qiE "limit|log ?in|authenticate|credit|overloaded|stopped after" "$out" \
        || [ "$before" != "$(git -C "$STORE" rev-parse HEAD 2>/dev/null; git -C "$STORE" status --porcelain)" ]; then
       rm -f "$out"; return 1
     fi
