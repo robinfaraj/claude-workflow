@@ -13,6 +13,6 @@ The person's taste and corrections stay private, in the store (`~/.claude/taste/
 One night:
 1. `scripts/extract.py` writes the day's messages to `inbox/<date>.jsonl`: what the person said, what they pasted, and the assistant's words just before. Secrets are masked.
 2. A headless session with no connectors (it reads pasted text from other people) follows `references/nightly.md`: it sorts each message by `references/routing.md`, writes `inbox/<date>.classified.json`, runs `scripts/themes.py merge`, and does what that prints: write or move a taste entry, start a check session, start a shared-cause session for a repeated customer complaint.
-3. Every change to the store is one git commit, so any of it can be reverted. On Saturday nights it writes the weekly summary, which a second run that can only send one Slack message delivers.
+3. Every change to the store is one git commit, so any of it can be reverted. On Saturday nights it writes the weekly summary; a run that can only send one Slack message delivers it, trying each account until one with Slack sends it, and again the next night if none could.
 
 Asked what it learned: read `log/` and `themes.json` in the store and answer from them; don't load whole logs.

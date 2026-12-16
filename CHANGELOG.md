@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.16.4
+
+- The weekly summary reaches the person: each account is tried until one with Slack connected sends it, and a summary that no account could send is tried again every night for two weeks. The first real summary went unsent because the account that ran had no Slack.
+
 ## 0.16.3
 
 - The catch-up counts from the day the store was made, so a store whose very first night fails still retries it.
