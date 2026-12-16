@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.16.5
+
+- Every Claude run in the nightly job has a time limit (45 minutes for a day, 3 for sending the summary). One account's run hung for 15 minutes waiting on a connector; without a limit it would have held the lock, and every later night would have stopped at "still going". A run that timed out before changing anything hands on to the next account.
+
 ## 0.16.4
 
 - The weekly summary reaches the person: each account is tried until one with Slack connected sends it, and a summary that no account could send is tried again every night for two weeks. The first real summary went unsent because the account that ran had no Slack.
