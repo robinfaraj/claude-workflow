@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.17.4
+
+- The README leads with what a day with Murch looks like: the review team, the nightly taste profile, the research behind each design decision and the receipts, plus a diagram of one request moving through it.
+
 ## 0.17.3
 
 - Murch is available under the [MIT license](LICENSE).

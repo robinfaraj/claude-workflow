@@ -59,6 +59,8 @@ class PluginTests(unittest.TestCase):
         for doc in guides:
             links = re.findall(r'\]\(([^)]+)\)|href="([^"]+)"', doc.read_text())
             for image in re.findall(r'(?:srcset|src)="([^"]+)"', doc.read_text()):
+                if image.startswith("https://"):
+                    continue
                 self.assertTrue((doc.parent / image).is_file(), image)
             for markdown, html in links:
                 dest = markdown or html
