@@ -1,6 +1,6 @@
 # How we tested the document-sharing fix
 
-We built a small TypeScript example where a designer can share a brand guide by link. We asked Claude Code with Murch to fix what a client could see after the designer changed access.
+In this demo, a designer sends a client a link to a document. Making it private should block the link. Sharing it again should show the latest edits. The “brand guide” in our original prompt is a document about logos, colors and fonts.
 
 > A client can still open the brand guide after I turn off sharing. Fix it and check that sharing it again shows the latest version.
 
@@ -17,7 +17,7 @@ The project stored documents in memory and already had three guest tests. We sta
 + if (cached) return cached
 ```
 
-The app kept a copy of each guide so it could serve repeat visitors quickly. It used to return that copy even after the owner disabled the link. Moving the permission check ahead of the cache lookup fixed that. Clearing the cached copy on save fixed a second problem. When sharing resumed, the same link finally opened the latest revision.
+The app kept a copy of each document so it could serve repeat visitors quickly. It used to return that copy even after the owner disabled the link. Moving the permission check ahead of the cache lookup fixed that. Clearing the cached copy on save fixed a second problem. When sharing resumed, the same link finally opened the latest revision.
 
 **We verified the original failures separately.** Claude ran checks after editing and piped their output through `tail`. We ran the tests and type checker independently without pipes. The same tests went from 1/3 to 3/3. Types passed both times. This was a local fixture, with no hosted CI, live browser or independent code reviewer.
 
