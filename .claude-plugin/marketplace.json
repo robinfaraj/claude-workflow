@@ -7,6 +7,7 @@
     {
       "name": "flow",
       "source": "./",
+      "license": "MIT",
       "description": "Work normally in Claude Code. Murch guides product decisions, design and verification as needed. Slash commands are optional."
     }
   ],

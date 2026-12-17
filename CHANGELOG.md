@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.17.3
+
+- Murch is available under the [MIT license](LICENSE).
+- The README now explains the demo app, the request and what the client saw before and after the fix.
+
 ## 0.17.2
 
 - The Boy Scout Rule applies to implementation and repair work. Fix failures encountered during the task, including failures that predate it, and rerun the original check. Explicit limits and read-only requests still apply.
