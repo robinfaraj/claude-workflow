@@ -63,7 +63,9 @@ The read path checks access before returning a cached page. The write path clear
 
 ## What changes in a normal session?
 
-Murch starts with a [170-word brief](taste.md). Claude can load more guidance as needed. In two paired startup checks, the plugin added [1,043 input tokens](docs/evidence.md) each time.
+Murch starts with a [170-word brief](taste.md). Claude can load more guidance as needed. [Two earlier startup measurements](docs/evidence.md) each showed 1,043 extra input tokens.
+
+**The [Boy Scout Rule](docs/workflow.md) applies when you ask Claude to make a change.** If the tests were already red, Claude should fix the cause and rerun the same checks. No second prompt required.
 
 <details>
 <summary><strong>“Make checkout feel like the rest of our app.”</strong></summary>

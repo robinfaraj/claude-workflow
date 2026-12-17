@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.17.2
+
+- The Boy Scout Rule applies to implementation and repair work. Fix failures encountered during the task, including failures that predate it, and rerun the original check. Explicit limits and read-only requests still apply.
+
 ## 0.17.1
 
 - Design and code reviews can consult short examples of real product and engineering decisions, including when a different choice fits better. The session brief stays the same.

@@ -31,7 +31,7 @@ The read path checks access before returning content. The write path invalidates
 
 Claude Code reported 11.816 seconds and a list-price estimate of $0.0518. Cached reads include repeated context. The estimate does not establish a subscription charge or predict the next task. [Recorded usage](../evals/guide/run.json)
 
-**Startup overhead** was 1,043 input tokens in each of two paired checks with the same tools and an empty working directory. We asked for one word with no tool use. The [170-word brief](../taste.md) and discovery information add context. Claude Code can [load detailed skills when relevant](https://code.claude.com/docs/en/skills). No extra reviewer or skill ran during this repair.
+**Startup overhead** for the version used in this example was 1,043 input tokens in each of two paired checks with the same tools and an empty working directory. We asked for one word with no tool use. The [session brief](../taste.md) has since changed. The numbers above describe the original run. Claude Code can [load detailed skills when relevant](https://code.claude.com/docs/en/skills). No extra reviewer or skill ran during this repair.
 
 ## Replay the behavior
 
