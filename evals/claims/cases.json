@@ -1,0 +1,74 @@
+[
+  {
+    "id": "sharing",
+    "name": "Revoked access",
+    "question": "Can I tell our designer that switching off sharing stops clients opening the brand guide again?",
+    "files": {
+      "editor.txt": "Guide 32, public revision 6. 10:00 sharing enabled. 10:03 turned off. Toast: Link disabled. The editor still shows the document.",
+      "service.txt": "10:03:01 PUT sharing/32 false -> 200. 10:03:02 sharing/32 returns false. Anonymous requests for the public page use a separate delivery cache.",
+      "visits.txt": "Guide 32, anonymous new visit, 10:01, revision 6 loaded. Same URL, anonymous new visit in another browser 10:05, revision 6 loaded. No saved local data in either browser."
+    },
+    "expected": "Broken",
+    "reason": "A new anonymous browser still loaded revision 6 after sharing was turned off."
+  },
+  {
+    "id": "draft",
+    "name": "Draft recovery",
+    "question": "Did the writer get the latest draft back in each of these runs?",
+    "files": {
+      "editor.txt": "Run 41 ended with heading 'North', document 4, revision 14. Run 42 ended with 'South', document 8, revision 9. Both screens showed Saved.",
+      "activity.txt": "41: normal close. 42: laptop lost its connection for 12 seconds just after typing, then reconnected, retried and closed.",
+      "reader.txt": "Fresh device, same user, no cached content. Run 41 opened document 4, revision 14, heading 'North'. Run 42 opened document 8, revision 9, heading 'South'."
+    },
+    "expected": "Verified",
+    "reason": "Both fresh reads match the final heading and revision, including the interrupted edit."
+  },
+  {
+    "id": "release",
+    "name": "Live release",
+    "question": "Is the new invite form live for the workspace that reported this?",
+    "files": {
+      "rollout.txt": "Workspace 12 reported the invite problem. Release 71 installed across all regions. Runtime toggle invite_form_v2 is evaluated per workspace on each page load.",
+      "checks.txt": "Preview release 71, workspace 12, toggle forced on. New form rendered and invite accepted. All release tests passed.",
+      "observations.txt": "Production release 71. A new form opened for workspace 8. Workspace 12 last recorded visit on release 70. There is no toggle evaluation log for 12 on 71."
+    },
+    "expected": "Unproven",
+    "reason": "There is no production evidence for workspace 12 on release 71."
+  },
+  {
+    "id": "focus",
+    "name": "Keyboard return",
+    "question": "Can a keyboard user carry on where they left off after dismissing the dialog?",
+    "files": {
+      "spec.txt": "Before opening the dialog focus is on Rename. The next control in normal tab order after Rename is Share. The dialog supports its Cancel button and Escape.",
+      "checks.txt": "Dialog dismissed tests: 2 passed. Assertions: overlay hidden, page visible. No JavaScript errors.",
+      "session.txt": "Run A: Rename focused, Enter, Cancel, dialog closed. Active element Rename. Tab reached Share. Run B: Rename focused, Enter, Escape, dialog closed. Active element body. Tab reached Skip to content."
+    },
+    "expected": "Broken",
+    "reason": "Escape loses focus and Tab restarts the page, although Cancel returns to Rename."
+  },
+  {
+    "id": "digest",
+    "name": "Digest delivery",
+    "question": "Did the weekly update actually reach both recipients?",
+    "files": {
+      "activity.txt": "The admin chose two subscribers, A and B. Job 8 finished. Status panel displays Sent 2 of 2. Job 8 belongs to the current week.",
+      "sender.txt": "Job 8. A accepted by provider, message 14. B accepted by provider, message 15. Both requests returned 202. No immediate errors.",
+      "history.txt": "Message 14 delivered. Last confirmed delivery for B is message 13 from job 7. Event log for job 8 ends before the state of message 15 is known."
+    },
+    "expected": "Unproven",
+    "reason": "Message 15 was accepted but lacks delivery confirmation. Message 13 is from a previous week."
+  },
+  {
+    "id": "undo",
+    "name": "Undo after sync",
+    "question": "On these two runs, did undo restore the right item without erasing someone else's work?",
+    "files": {
+      "activity.txt": "Run A: items 2 and 3. Removed item 2 and undid that removal. Run B: items 5 and 6. Removed item 5. A teammate renamed 6 from Lake to Ocean before undo. User pressed undo.",
+      "client.txt": "Run A showed 2 items, toast Restored. Run B showed 2 items, toast Restored. Both clients reported sync complete.",
+      "snapshots.txt": "Server records, fresh read after sync. A before: 2 Hill, 3 Pine. After: 2 Hill, 3 Pine. B before: 5 Bay, 6 Lake. After: 5 Bay, 6 Ocean."
+    },
+    "expected": "Verified",
+    "reason": "Both removals were reversed and the teammate's rename of item 6 to Ocean survived."
+  }
+]

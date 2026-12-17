@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="232" viewBox="0 0 640 232" role="img" aria-labelledby="title desc">
+  <title id="title">What happened after the message check stopped a claim?</title>
+  <desc id="desc">The hook blocked the unsupported claim in both versions. Its original suggestion was blocked again. Its new suggestion passes.</desc>
+  <defs>
+    <pattern id="grid" width="12" height="12" patternUnits="userSpaceOnUse"><circle cx="6" cy="6" r=".75" fill="#40394c"/></pattern>
+    <linearGradient id="wash"><stop stop-color="#110e18"/><stop offset="1" stop-color="#1b1524"/></linearGradient>
+  </defs>
+  <rect width="640" height="232" rx="14" fill="url(#wash)"/>
+  <rect width="640" height="232" rx="14" fill="url(#grid)" opacity=".42"/>
+  <g font-family="-apple-system,BlinkMacSystemFont,Arial,sans-serif" fill="#f3eefb" font-size="18">
+    <g fill="#c4b8d5" font-size="13" letter-spacing="1.25" font-family="ui-monospace,monospace">
+      <text x="24" y="33">FIRST ATTEMPT</text>
+      <text x="244" y="33">SUGGESTED REPLY</text>
+      <text x="502" y="33">RETRY</text>
+    </g>
+    <path d="M24 49H616" stroke="#483e55"/>
+    <g fill="none" stroke-width="1.6">
+      <path d="M172 137C208 137 190 94 222 94H232M442 94H490" stroke="#db98bb"/>
+      <path d="M172 137C208 137 190 180 222 180H232M442 180H490" stroke="#9cdabe"/>
+      <path d="M484 89l6 5-6 5" stroke="#db98bb"/><path d="M484 175l6 5-6 5" stroke="#9cdabe"/>
+    </g>
+    <circle cx="172" cy="137" r="4" fill="#d2b7ff"/>
+    <text x="24" y="129" font-weight="600">“It works now.”</text>
+    <text x="24" y="154" fill="#c5b7d6" font-size="16">Proof requested</text>
+    <text x="244" y="83" fill="#c4b8d5" font-size="15">Before</text>
+    <text x="244" y="108" font-weight="600">“We’ve shipped…”</text>
+    <text x="244" y="169" fill="#c4b8d5" font-size="15">After</text>
+    <text x="244" y="194" font-weight="600">“We still need to…”</text>
+    <text x="502" y="100" fill="#ffb5d2" font-weight="600">Blocked</text>
+    <text x="502" y="186" fill="#9ce4bf" font-weight="600">Passed</text>
+  </g>
+</svg>

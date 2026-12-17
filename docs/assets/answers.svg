@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="616" height="236" viewBox="0 0 616 236" role="img" aria-labelledby="title">
+  <title id="title">Total words across all six product cases</title>
+  <rect width="616" height="236" rx="14" fill="#15111d"/>
+  <g font-family="-apple-system,BlinkMacSystemFont,Arial,sans-serif" font-size="18">
+  <text x="24" y="33" font-family="ui-monospace,monospace" font-size="13" letter-spacing="1.3" fill="#c5b9d6">TOTAL WORDS ACROSS SIX REPLIES</text>
+  <g transform="translate(24 68)">
+    <text y="0" fill="#f2edf9">Claude</text>
+    <text x="568" y="0" fill="#a9a0bb" font-weight="600" text-anchor="end">1,334</text>
+    <rect y="11" width="568" height="11" rx="3" fill="#332d40"/>
+    <rect y="11" width="568.00" height="11" rx="3" fill="#a9a0bb"/>
+  </g>
+  <g transform="translate(24 127)">
+    <text y="0" fill="#f2edf9">Murch</text>
+    <text x="568" y="0" fill="#c7a6ff" font-weight="600" text-anchor="end">595</text>
+    <rect y="11" width="568" height="11" rx="3" fill="#332d40"/>
+    <rect y="11" width="253.34" height="11" rx="3" fill="#c7a6ff"/>
+  </g>
+  <g transform="translate(24 186)">
+    <text y="0" fill="#f2edf9">Claude + brief instruction</text>
+    <text x="568" y="0" fill="#9acccf" font-weight="600" text-anchor="end">477</text>
+    <rect y="11" width="568" height="11" rx="3" fill="#332d40"/>
+    <rect y="11" width="203.10" height="11" rx="3" fill="#9acccf"/>
+  </g>
+  </g>
+</svg>

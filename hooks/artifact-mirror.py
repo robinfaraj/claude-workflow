@@ -1,8 +1,7 @@
 #!/usr/bin/env python3
 """Keep a local copy of every artifact a session publishes.
 
-Robin's Claude accounts sit in different organisations, so an artifact made on
-one account answers 403 on another. This PostToolUse hook, on the
+A link made on another account can be inaccessible. This PostToolUse hook, on the
 claude-artifacts publish tools and read_artifact, writes the latest page to
 ~/artifacts/<slug>/ and keeps one index, ~/artifacts/INDEX.md, that any session
 on any account can read. Reading a page refreshes a stale copy. It never fails
@@ -23,14 +22,6 @@ INDEX_MD = os.path.join(ROOT, "INDEX.md")
 LOG = os.path.join(ROOT, ".mirror.log")
 LOCK = os.path.join(ROOT, ".lock")
 
-ACCOUNTS = {
-    ".claude": "work",
-    ".claude-cldyo2": "work2",
-    ".claude-cldyo3": "work3",
-    ".claude-cldyo4": "work4",
-    ".claude-cldyo5": "work5",
-    ".claude-cldyorobin": "private",
-}
 STALE = "may be stale: read_artifact on the owning account refreshes it"
 UUID = re.compile(r"[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}")
 
@@ -48,7 +39,16 @@ def now():
 def account_name():
     config = os.environ.get("CLAUDE_CONFIG_DIR") or os.path.expanduser("~/.claude")
     base = os.path.basename(config.rstrip("/"))
-    return ACCOUNTS.get(base, base)
+    # Use the same display names as the local session manager, if configured.
+    try:
+        with open(os.path.expanduser("~/.config/maxwell/config")) as settings:
+            for line in settings:
+                match = re.match(r"\s*account\s*=\s*(\S+)\s+(\S+)", line)
+                if match and os.path.expanduser(match[2]).rstrip("/") == config.rstrip("/"):
+                    return match[1]
+    except OSError:
+        pass
+    return base
 
 
 def project_folder(cwd):

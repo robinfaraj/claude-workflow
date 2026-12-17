@@ -1,6 +1,7 @@
-# The review loop
+# Review the interaction
 
-1. Build a temporary fixture route that renders every state from fixture data (never committed; a `TEMP-FIXTURE` proxy bypass line, removed before commit).
-2. Screenshot every state, desktop and phone, with Playwright via installed Chrome (`channel: "chrome"`); dismiss the cookie banner and hide the Next dev badge.
-3. Send the screenshots to an independent reviewer subagent with no builder context, role-playing an Apple/Linear principal designer: P0/P1/P2 per state with exact fixes and a 0–10 score. Fix and re-send to the same reviewer until no P0/P1 remain (target ≥ 8.5).
-4. Only then show the user, with an artifact gallery of the final screenshots.
+Run the real component with representative local data and an awkward case. Keep permissions intact. Compare against a nearby shipped surface at the same widths. Capture the transition as well as both endpoints.
+
+Use the actual controls and observe the effect. Check the narrowest supported layout and keyboard path. For a meaningful change, ask an independent reviewer when authorized. Give them the user goal and the running experience before explaining how it works. Keep their strongest objection.
+
+Fix what changes the outcome. Repeat the failing action and a neighbouring action that should stay unchanged. Share an accessible local result and the limits of the test. Publish only with permission.

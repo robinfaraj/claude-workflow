@@ -5,7 +5,7 @@ Started by the nightly learning job on <date>. Check the repo's state before act
 ## What keeps happening
 <the mistake in one line, and why it is wrong in every case>
 
-Seen: <dates, with the person's words and the session ids>
+Observed in <redacted example and reproduction>
 
 ## The work
 - Add the smallest check that finds it: a test, lint rule, hook or CI step, in the place the repo already runs such checks. Prefer one that fails at edit or commit time.

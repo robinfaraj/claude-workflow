@@ -29,8 +29,8 @@ def taste(msg, date, theme="waiting-shows-progress"):
 
 
 def complaint(msg, date):
-    return {"id": msg, "at": date, "kind": "complaint", "complaint": "acme | ads not live after publish",
-            "customer": "acme", "problem": "ads not live", "repo": "app"}
+    return {"id": msg, "at": date, "kind": "complaint", "complaint": "example-account | export is empty",
+            "customer": "example-account", "problem": "export is empty", "repo": "app"}
 
 
 def test_taste_climbs_one_layer_at_a_time():
@@ -58,7 +58,7 @@ def test_complaint_on_second_day_starts_one_session():
         assert merge(store, "2026-12-04", [complaint("m1", "2026-12-04"), complaint("m2", "2026-12-04")]) == []
         acts = merge(store, "2026-12-07", [complaint("m3", "2026-12-07")])
         assert [a["action"] for a in acts] == ["shared-cause"], acts
-        run(store, "started", "acme | ads not live after publish", "--session", "acme-shared-cause")
+        run(store, "started", "example-account | export is empty", "--session", "example-shared-cause")
         assert merge(store, "2026-12-09", [complaint("m4", "2026-12-09")]) == []
 
 
@@ -87,7 +87,7 @@ def test_bad_items_are_skipped_and_answers_not_doubled():
         merge(store, "2026-12-01", [c, {"id": "z", "kind": "taste"}, {"id": "y"}])
         merge(store, "2026-12-01", [c])
         data = json.load(open(os.path.join(store, "themes.json")))
-        assert len(data["complaints"]["acme | ads not live after publish"]["answers"]) == 1
+        assert len(data["complaints"]["example-account | export is empty"]["answers"]) == 1
 
 
 if __name__ == "__main__":

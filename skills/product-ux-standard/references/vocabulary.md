@@ -23,11 +23,11 @@ What professionals call the ideas in this standard, so a brief, a review or a fo
 - **Hook model** (Eyal): trigger, action, variable reward, investment. Only with a real reward behind it.
 - **Choice architecture**, **default effect** (nudge): the suggested option is preselected and labelled. Most people keep defaults, so defaults must be right.
 - **Anchoring**: the first number shown pulls answers toward it. Show the user's own figure as "what you paid", never as a suggestion.
-- **Loss aversion**, **framing**: "£160 a week going to ads under your line" lands harder than "you could save". Use it only when it's true.
+- **Loss aversion and framing.** Explain the concrete consequence of a choice. Use only verifiable effects.
 - **Commitment and consistency**, **IKEA effect**, **endowed progress**: people value what they've invested in and finish what feels started. Count real progress only.
 - **Cognitive load**, **progressive disclosure**, **choice overload**: one question at a time, detail on demand.
 - **Social proof**, **reciprocity**: real numbers and real customers only. Never invented testimonials.
-- **Scenario elicitation** (risk questionnaires such as Wealthfront and Schwab): people can't state a threshold but can react to a concrete case. Ask "would you switch off this ad?", not "what is your kill line?".
+- **Scenario elicitation.** When a threshold is hard to name, ask people to choose between realistic examples.
 
 ## Feel and delight
 - **Microinteractions** (Saffer): trigger, rules, feedback, loops. The small units where craft shows.
@@ -40,4 +40,4 @@ What professionals call the ideas in this standard, so a brief, a review or a fo
 - **Conversation design**: turn-taking, quick replies, streaming text, one question per turn.
 
 ## Structure (laws in `/review-until-polished`)
-Jakob, Hick, Fitts, Miller, Tesler, Doherty, Peak-end, Goal gradient, Von Restorff, Postel, and the aesthetic-usability effect: people forgive a beautiful product more, so craft is not optional.
+Jakob, Hick, Fitts, Miller, Tesler, Doherty, Peak-end, Goal gradient, Von Restorff, the robustness principle, and the aesthetic-usability effect: people forgive a beautiful product more, so craft is not optional.
