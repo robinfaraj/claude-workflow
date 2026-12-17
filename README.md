@@ -14,7 +14,7 @@ I’m Robin, the only engineer at a venture-backed startup. I run several Claude
 **I built Murch to ship more work I can trust.** The plugin guides Claude to reuse your design system, review its code and try the result as a customer.
 
 ```sh
-claude plugin install flow --marketplace robinfaraj/murch
+claude plugin install flow --marketplace robinsadeghpour/murch
 ```
 
 Restart Claude Code and ask for a change as usual. Project setup and slash commands are optional.
@@ -99,4 +99,4 @@ Thanks to poteto for [pstack](https://github.com/cursor/plugins/tree/main/pstack
 
 ---
 
-[Changelog](CHANGELOG.md) · [CI results](https://github.com/robinfaraj/murch/actions/workflows/check.yml) · [Report an issue](https://github.com/robinfaraj/murch/issues/new)
+[Changelog](CHANGELOG.md) · [CI results](https://github.com/robinsadeghpour/murch/actions/workflows/check.yml) · [Report an issue](https://github.com/robinsadeghpour/murch/issues/new)
