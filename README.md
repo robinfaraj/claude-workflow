@@ -3,9 +3,10 @@
 <h3 align="center">One engineer. The standards of a world-class team.</h3>
 
 <p align="center">
-  <a href="docs/workflow.md">How it works</a> &nbsp;·&nbsp;
-  <a href="docs/setup.md">Setup</a> &nbsp;·&nbsp;
-  <a href="docs/claims.md">Evals</a>
+  <a href="docs/workflow.md">Workflow</a> ·
+  <a href="docs/setup.md">Setup</a> ·
+  <a href="docs/claims.md">Evals</a> ·
+  <a href="LICENSE">MIT license</a>
 </p>
 
 I’m Robin, the only engineer at a venture-backed startup. I run several Claude Code sessions in parallel. I want to be able to walk away and come back to interfaces that feel considered, code I’d happily maintain for years, and proof that it all works for the customer.
@@ -31,18 +32,22 @@ Restart Claude Code and ask for a change as usual. Project setup and slash comma
 
 See how Murch applies these ideas to [design](skills/product-ux-standard/references/design-decisions.md) and [engineering](skills/review-code-quality/references/reliability.md).
 
-## Sharing was off. The link still worked.
+## Murch in action
+
+We ran Claude Code with Murch on a small document-sharing app. Here’s the only prompt we used.
 
 > A client can still open the brand guide after I turn off sharing. Fix it and check that sharing it again shows the latest version.
 
-Claude edited one TypeScript file. We ran the same three guest tests locally before and after.
+**Claude fixed two bugs in one file.** The same link now blocks access when sharing is off and opens the latest guide when sharing resumes.
 
-![Guest tests went from one pass to three. Revoking a link now blocks access instead of showing v6. Sharing again opens v2 instead of v1. A private guide stays private.](docs/assets/guest-checks.svg)
+We ran the same three local tests from the client’s perspective before and after the fix.
+
+![Before the fix, a disabled link still opened the guide and a re-enabled link showed an old copy. After the fix, the disabled link blocks access and the re-enabled link shows the latest copy. A private guide stayed private throughout.](docs/assets/guest-checks.svg)
 
 <details>
 <summary><strong>See the patch</strong> · <code>guide.ts</code> · +2 −1</summary>
 
-The read path checks access before returning a cached page. The write path clears only the updated guide’s cache entry. Types passed with no new dependencies.
+Claude changed the order of the permission and cache checks, then cleared the cache entry for the edited guide on save. The type check passed. The tests and dependencies stayed unchanged.
 
 ```diff
   pages.set(id, page)
@@ -59,7 +64,7 @@ The read path checks access before returning a cached page. The write path clear
 
 ![88.2% cached reads, 10.0% other input and 1.8% output.](docs/assets/token-usage.svg)
 
-[Replay the fix and see the token breakdown](docs/evidence.md) · [Raw usage](evals/guide/run.json)
+[Replay the demo offline](docs/evidence.md) · [Recorded token usage](evals/guide/run.json)
 
 ## What changes in a normal session?
 
@@ -91,3 +96,7 @@ The [debugging workflow](skills/check/SKILL.md) follows the first failing step t
 ## Acknowledgements
 
 Thanks to poteto for [pstack](https://github.com/cursor/plugins/tree/main/pstack), Jesse Vincent for [Superpowers](https://github.com/obra/superpowers), Garry Tan for [gstack](https://github.com/garrytan/gstack) and the [BMAD community](https://github.com/bmad-code-org/BMAD-METHOD). Their work shaped how I think about building software with agents.
+
+---
+
+[Changelog](CHANGELOG.md) · [CI results](https://github.com/robinfaraj/murch/actions/workflows/check.yml) · [Report an issue](https://github.com/robinfaraj/murch/issues/new)
