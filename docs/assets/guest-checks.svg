@@ -1,0 +1,57 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="912" height="366" viewBox="0 0 760 305" role="img" aria-labelledby="title description">
+  <title id="title">Three guest checks, before and after the patch</title>
+  <desc id="description">Before, a revoked link showed v6 and a reshared link returned v1. After, the revoked link is blocked and the reshared link returns v2. An unshared guide stayed private in both versions.</desc>
+  <defs>
+    <linearGradient id="film" x2="1" y2=".6">
+      <stop stop-color="#181328"/><stop offset=".45" stop-color="#0c0914"/><stop offset="1" stop-color="#120f1c"/>
+    </linearGradient>
+    <radialGradient id="light">
+      <stop stop-color="#ab7ff9" stop-opacity=".18"/><stop offset="1" stop-color="#9d71e7" stop-opacity="0"/>
+    </radialGradient>
+    <pattern id="ticks" width="18" height="12" patternUnits="userSpaceOnUse">
+      <path d="M.5 0v7" stroke="#76678e"/>
+    </pattern>
+    <g id="pass" fill="none" stroke="#99e2c7" stroke-width="2.6" stroke-linejoin="round" stroke-linecap="round">
+      <circle r="13" fill="#14322f" stroke-width="1.25"/><path d="m-5 0 4 4 7-8"/>
+    </g>
+    <g id="fail" fill="none" stroke="#ffadb8" stroke-linecap="round">
+      <circle r="13" fill="#371f2b" stroke-width="1.25"/><path d="M-4-4 4 4M4-4-4 4" stroke-width="2.6"/>
+    </g>
+    <g id="locked">
+      <use href="#pass"/><text x="25" y="8">Blocked</text>
+    </g>
+    <style>
+      text{font:500 24px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;fill:#f4f1ff}
+      .label{font:22px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;fill:#cdc1e3}
+      .row{font:36px Georgia,serif;letter-spacing:-1px}
+      .count{font:18px ui-monospace,Menlo,monospace;fill:#c4b8db}
+      @media (prefers-reduced-motion:no-preference){
+        #cut{animation:roll 1.8s cubic-bezier(.25,.75,.2,1) both}
+        @keyframes roll{from{transform:translateX(-337px)}to{transform:translateX(0)}}
+      }
+    </style>
+  </defs>
+  <rect width="760" height="305" rx="14" fill="url(#film)"/>
+  <ellipse cx="378" cy="174" rx="370" ry="130" fill="url(#light)"/>
+  <path d="M24 64H736M24 171H736M186 20V150M186 195V282" stroke="#483e5c"/>
+  <g text-anchor="middle">
+    <text class="label" x="281" y="43">Link revoked</text>
+    <text class="label" x="470" y="43">Shared again</text>
+    <text class="label" x="654" y="43">Never shared</text>
+  </g>
+  <text class="row" x="30" y="111">Before</text>
+  <text class="count" x="31" y="140">1/3 passed</text>
+  <g transform="translate(230 115)"><use href="#fail"/><text x="25" y="8">Saw v6</text></g>
+  <g transform="translate(418 115)"><use href="#fail"/><text x="25" y="8">Saw v1</text></g>
+  <use href="#locked" x="599" y="115"/>
+  <rect x="25" y="171" width="710" height="8" fill="url(#ticks)"/>
+  <g id="cut">
+    <path d="M378 157V191" stroke="#dfcaff" stroke-width="1.5"/>
+    <path d="M372 156H384L378 166ZM372 192H384L378 182Z" fill="#ede3ff"/>
+  </g>
+  <text class="row" x="30" y="238">After</text>
+  <text class="count" x="31" y="267">3/3 passed</text>
+  <use href="#locked" x="226" y="242"/>
+  <g transform="translate(418 242)"><use href="#pass"/><text x="25" y="8">Saw v2</text></g>
+  <use href="#locked" x="599" y="242"/>
+</svg>

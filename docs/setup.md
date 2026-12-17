@@ -17,10 +17,10 @@ Use a current Claude Code CLI, a shell with `cat` and Python 3 for the local hoo
 To install the published plugin, run this once from your terminal.
 
 ```sh
-claude plugin install flow --marketplace robinfaraj/claude-workflow
+claude plugin install flow --marketplace robinfaraj/murch
 ```
 
-Restart Claude Code normally. The existing plugin name is `flow`. Use a single installation method. If you already have this marketplace, update it and the installed plugin instead.
+Restart Claude Code normally. The repository is Murch. Claude Code lists it as `flow@claude-workflow` to keep existing installs working. Use a single installation method. If you already have this marketplace, update it and the installed plugin instead.
 
 ## Optional project preferences
 

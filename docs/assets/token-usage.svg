@@ -1,0 +1,26 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="912" height="114" viewBox="0 0 760 95" role="img" aria-labelledby="usage desc">
+  <title id="usage">Where the 77,960 tokens went</title>
+  <desc id="desc">The run read 68,788 cached tokens, wrote 7,787 tokens to cache, used ten other input tokens and generated 1,375 output tokens.</desc>
+  <defs>
+    <linearGradient id="cache">
+      <stop stop-color="#9479d6"/><stop offset="1" stop-color="#dfcdff"/>
+    </linearGradient>
+    <pattern id="frames" width="6" height="18" patternUnits="userSpaceOnUse">
+      <path d="M.6 0v18" stroke="#110c1a" stroke-width="1.2"/>
+    </pattern>
+  </defs>
+  <rect width="760" height="95" rx="12" fill="#120e1d"/>
+  <g transform="translate(23 21)">
+    <svg width="714" height="18" viewBox="0 0 77960 18" preserveAspectRatio="none">
+      <rect width="68788" height="18" fill="url(#cache)"/>
+      <rect x="68788" width="7797" height="18" fill="#99e2c7"/>
+      <rect x="76585" width="1375" height="18" fill="#fbbea8"/>
+    </svg>
+    <rect width="714" height="18" fill="url(#frames)"/>
+    <g font-family="-apple-system, BlinkMacSystemFont, Segoe UI, sans-serif" font-size="21" fill="#e9e5f2">
+      <circle cx="7" cy="45" r="6" fill="#ceb3ff"/><text x="23" y="52">88.2% cached reads</text>
+      <circle cx="283" cy="45" r="6" fill="#99e2c7"/><text x="299" y="52">10.0% other input</text>
+      <circle cx="543" cy="45" r="6" fill="#fbbea8"/><text x="559" y="52">1.8% output</text>
+    </g>
+  </g>
+</svg>
