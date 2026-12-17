@@ -89,9 +89,9 @@ The [debugging workflow](skills/check/SKILL.md) follows the first failing step t
 
 </details>
 
-## Acknowledgements
+## Related projects
 
-Thanks to poteto for [pstack](https://github.com/cursor/plugins/tree/main/pstack), Jesse Vincent for [Superpowers](https://github.com/obra/superpowers), Garry Tan for [gstack](https://github.com/garrytan/gstack) and the [BMAD community](https://github.com/bmad-code-org/BMAD-METHOD). Their work shaped how I think about building software with agents.
+[pstack](https://github.com/cursor/plugins/tree/main/pstack) · [Superpowers](https://github.com/obra/superpowers) · [gstack](https://github.com/garrytan/gstack) · [BMAD](https://github.com/bmad-code-org/BMAD-METHOD)
 
 ---
 
