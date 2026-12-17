@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.17.1
+
+- Design and code reviews can consult short examples of real product and engineering decisions, including when a different choice fits better. The session brief stays the same.
+- The README credits the people and teams behind these ideas.
+
 ## 0.17.0
 
 - Murch works with ordinary Claude Code requests. The plugin identity remains `flow@claude-workflow`.

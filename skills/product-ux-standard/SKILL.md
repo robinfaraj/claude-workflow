@@ -5,7 +5,7 @@ description: Build or change UI in the existing design system, including states,
 
 # Product & UX standard
 
-Study the clarity of Linear and the care Apple takes with transitions. Match the product in front of you. Take ownership of small decisions.
+Match the product in front of you. Take ownership of small decisions. Let local evidence outweigh an outside example.
 
 ## Start with the experience
 - Check Mobbin for the interaction when available. Credit references that affected a decision. State any access limitations.
@@ -31,6 +31,7 @@ Read only the file the task needs:
 - `references/states-and-data.md`: empty states, dashboards and lists.
 - `references/copy.md`: house copy rules beyond the above.
 - `references/first-session.md`: onboarding and setup, the magic moment, no blank number fields.
+- `references/design-decisions.md` when hierarchy, interruption, celebration or preview feedback is a real tradeoff. Skip if the product already settles it.
 - `references/visual-craft.md` for component reuse and visual comparison.
 - `references/review-loop.md`: fixture states, screenshots, independent review before showing.
 - `references/vocabulary.md`: the professional names (labor illusion, peak-end…) to name a decision.

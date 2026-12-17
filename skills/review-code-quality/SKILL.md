@@ -19,6 +19,8 @@ Check what production says before judging the code: error tracking (Sentry), log
 ## 2. Read against the standard
 Use the project's written standard if it has one. Otherwise: descriptive names, single-purpose files, one component per file, no duplication, outside services behind adapters, layering kept. Record each finding with file and line.
 
+If a retry could repeat a side effect or a rollout could spread a failure, consult `references/reliability.md` for examples. Apply only what the actual contract and scale justify.
+
 ## 3. Check yourself
 Answer these in writing, and retract what does not hold:
 - Which of these are bugs a user would hit, and which are taste?
