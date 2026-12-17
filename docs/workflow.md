@@ -6,6 +6,18 @@ Describe what you want in your own words. Once the plugin is loaded, the [sessio
 
 If you want to agree on which checks run locally, [set preferences](setup.md) any time.
 
+## From request to review
+
+“Let me send someone a link to a document and make it private again later.”
+
+**Product.** Check whether the app already shares anything. Find out who the link is for and what they should see. A new invite system might duplicate an existing permission model.
+
+**Design.** Try the link from the recipient’s phone. Use the existing share sheet. See what happens while the document loads and after the owner withdraws access. Compare with the real product and inspect relevant references on Mobbin when available. Credit a reference only if you saw it.
+
+**Engineering.** Trace the contract from the editor to the shared page. Reuse the same representation. Exercise the approved local fixture as the recipient, then revoke access and reopen the same link. A passing editor preview proves very little about a guest.
+
+**Delivery.** Give the reviewer the working preview, exactly what was tested and what remains unknown. Keep one work item for the outcome. A local pass leaves the production result open.
+
 ## The Boy Scout Rule
 
 Leave the code better than you found it. When implementing a change, investigate failures you encounter and fix their cause, even if they predate your work. Keep independent repairs easy to review. Respect explicit limits and other sessions’ edits. Run the original check again without weakening it. If you cannot fix it, explain what actually blocks you and what remains red.
@@ -20,18 +32,6 @@ We tried this on a disposable project. The request was to change an inbox label 
 | Read-only diagnosis | Nothing | 2 of 3 |
 
 Each row is one fresh Claude Code session. The last two deliberately tested edit limits. This is a small example of the rule in action. An instruction alone cannot guarantee a green build.
-
-## An example
-
-“Let me share a brand guide with a client.”
-
-**Product.** Check whether the app already shares anything. Find out who the link is for and what they should see. A new invite system might duplicate an existing permission model.
-
-**Design.** Try the link from the recipient’s phone. Use the existing share sheet. See what happens before the assets load and after the owner withdraws access. Compare with the real product and inspect relevant references on Mobbin when available. Credit a reference only if you saw it.
-
-**Engineering.** Trace the contract from the editor to the shared page. Reuse the same representation. Exercise the approved local fixture as the recipient, then revoke access and reopen the same link. A passing editor preview proves very little about a guest.
-
-**Delivery.** Give the reviewer the working preview, exactly what was tested and what remains unknown. Keep one work item for the outcome. A local pass leaves the production result open.
 
 ## Optional shortcuts
 

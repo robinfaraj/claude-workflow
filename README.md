@@ -9,9 +9,11 @@
   <a href="LICENSE">MIT license</a>
 </p>
 
-I’m Robin, the only engineer at a venture-backed startup. I run several Claude Code sessions in parallel. I want to be able to walk away and come back to interfaces that feel considered, code I’d happily maintain for years, and proof that it all works for the customer.
+I’m Robin, the only engineer at a venture-backed startup. In November 2026, I shipped **over 1,200 pull requests** using the workflow behind Murch.
 
-**I built Murch to ship more work I can trust.** The plugin guides Claude to reuse your design system, review its code and try the result as a customer.
+I run several Claude Code sessions in parallel. I want to walk away and come back to interfaces that feel considered, code I’d happily maintain for years, and proof that it works for the customer.
+
+**I built Murch to ship more work I can trust.** The Claude Code plugin guides Claude to reuse your design system, review its code and try the result as a customer.
 
 ```sh
 claude plugin install flow --marketplace robinsadeghpour/murch
@@ -34,20 +36,16 @@ See how Murch applies these ideas to [design](skills/product-ux-standard/referen
 
 ## Murch in action
 
-We ran Claude Code with Murch on a small document-sharing app. Here’s the only prompt we used.
+You send someone a link to a document. Later, you make it private. **They can still open the link.** You edit the document and share it again. Now they see the old version.
 
-> A client can still open the brand guide after I turn off sharing. Fix it and check that sharing it again shows the latest version.
+In a small demo app, **Claude Code with Murch fixed both bugs in one file** after [one prompt](docs/evidence.md). We ran the same three tests before and after the fix to check what the recipient could see.
 
-**Claude fixed two bugs in one file.** The same link now blocks access when sharing is off and opens the latest guide when sharing resumes.
-
-We ran the same three local tests from the client’s perspective before and after the fix.
-
-![Before the fix, a disabled link still opened the guide and a re-enabled link showed an old copy. After the fix, the disabled link blocks access and the re-enabled link shows the latest copy. A private guide stayed private throughout.](docs/assets/guest-checks.svg)
+![Before the fix, a private document still opened through its old link and sharing it again showed an outdated copy. After the fix, the link blocks access while private and shows the latest copy when shared again. A document that was never shared stayed private.](docs/assets/guest-checks.svg)
 
 <details>
 <summary><strong>See the patch</strong> · <code>guide.ts</code> · +2 −1</summary>
 
-Claude changed the order of the permission and cache checks, then cleared the cache entry for the edited guide on save. The type check passed. The tests and dependencies stayed unchanged.
+The app now checks permission before returning a cached document. Saving an edit clears that document’s cached copy. The type check passed. The tests and dependencies stayed unchanged.
 
 ```diff
   pages.set(id, page)
@@ -69,8 +67,6 @@ Claude changed the order of the permission and cache checks, then cleared the ca
 ## What changes in a normal session?
 
 Murch starts with a [170-word brief](taste.md). Claude can load more guidance as needed. [Two earlier startup measurements](docs/evidence.md) each showed 1,043 extra input tokens.
-
-**The [Boy Scout Rule](docs/workflow.md) applies when you ask Claude to make a change.** If the tests were already red, Claude should fix the cause and rerun the same checks. No second prompt required.
 
 <details>
 <summary><strong>“Make checkout feel like the rest of our app.”</strong></summary>
