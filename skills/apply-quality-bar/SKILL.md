@@ -15,7 +15,7 @@ Work inside the user's scope. Keep going through reversible steps. State your be
 
 **Choose the checks before editing.** Read the project’s rules and `.murch/checks.md` if present. Identify the cheapest trustworthy reproduction and the checks required before handoff. For difficult failures consult `check`. Verify repairs against the same inputs. Keep unapproved costs and external actions out of the loop.
 
-**Build one coherent change.** Follow the repo's conventions. Put the rule where the concept lives. Reuse shared components, types and data contracts. Test the failure that motivated the work and a nearby case that should keep working. Read the diff as someone maintaining it next year.
+**Build one coherent change.** Follow the repo's conventions. Put the rule where the concept lives. Reuse shared components, types and data contracts. Test the failure that motivated the work and a nearby case that should keep working. Read the diff as someone maintaining it next year. For unresolved retry or rollout risks, see the [reliability examples](../review-code-quality/references/reliability.md).
 
 **Experience it.** Walk the job with real controls. Use `review-until-polished` for meaningful interaction changes. Follow the effect to its destination. Check a plausible way the result might be wrong even though it looks right. If you cannot run it, name the gap.
 

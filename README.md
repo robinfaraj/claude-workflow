@@ -1,6 +1,6 @@
 ![Murch](docs/assets/murch.webp)
 
-<h3 align="center">Product engineering for Claude Code</h3>
+<h3 align="center">One engineer. The standards of a world-class team.</h3>
 
 <p align="center">
   <a href="docs/workflow.md">How it works</a> &nbsp;·&nbsp;
@@ -8,13 +8,28 @@
   <a href="docs/claims.md">Evals</a>
 </p>
 
-**Ask Claude for a change the way you always do.** Murch helps Claude match your product’s design, keep the patch small and test the result from the customer’s side of the screen.
+I’m Robin, the only engineer at a venture-backed startup. I run several Claude Code sessions in parallel. I want to be able to walk away and come back to interfaces that feel considered, code I’d happily maintain for years, and proof that it all works for the customer.
+
+**I built Murch to ship more work I can trust.** The plugin guides Claude to reuse your design system, review its code and try the result as a customer.
 
 ```sh
 claude plugin install flow --marketplace robinfaraj/murch
 ```
 
-Restart Claude Code. Project setup and slash commands are optional.
+Restart Claude Code and ask for a change as usual. Project setup and slash commands are optional.
+
+## The standard I aspire to
+
+| Team | What I admire |
+| --- | --- |
+| [Linear](https://linear.app/now/behind-the-latest-design-refresh) | **Product clarity.** The sidebar recedes once you’ve found your place. |
+| [Stripe](https://stripe.com/blog/idempotency) | **API design.** You can retry a payment safely after a dropped connection. |
+| [Cloudflare](https://blog.cloudflare.com/code-orange-fail-small-complete/) | **Resilience.** A bad rollout can stop before it spreads. |
+| [Vercel](https://vercel.com/blog/making-live-reviews-a-reality-enhanced-preview-experience) | **Fast feedback.** Teammates can comment right on the working preview. |
+| [Apple](https://developer.apple.com/videos/play/wwdc2018/803/) | **Motion.** A gesture still feels natural when you reverse it halfway. |
+| [Duolingo](https://blog.duolingo.com/streak-milestone-design-animation/) | **Delight.** A hard-earned milestone gets a celebration of its own. |
+
+See how Murch applies these ideas to [design](skills/product-ux-standard/references/design-decisions.md) and [engineering](skills/review-code-quality/references/reliability.md).
 
 ## Sharing was off. The link still worked.
 
@@ -70,3 +85,7 @@ The [engineering review](skills/review-code-quality/SKILL.md) looks for a rule t
 The [debugging workflow](skills/check/SKILL.md) follows the first failing step to its logs and traces. A browser trace configured for the first retry, for example, will be missing locally if retries are off. [Choose which checks](docs/setup.md) Claude can run and when it should ask.
 
 </details>
+
+## Acknowledgements
+
+Thanks to poteto for [pstack](https://github.com/cursor/plugins/tree/main/pstack), Jesse Vincent for [Superpowers](https://github.com/obra/superpowers), Garry Tan for [gstack](https://github.com/garrytan/gstack) and the [BMAD community](https://github.com/bmad-code-org/BMAD-METHOD). Their work shaped how I think about building software with agents.
