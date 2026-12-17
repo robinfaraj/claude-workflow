@@ -6,6 +6,21 @@ Describe what you want in your own words. Once the plugin is loaded, the [sessio
 
 If you want to agree on which checks run locally, [set preferences](setup.md) any time.
 
+## The Boy Scout Rule
+
+Leave the code better than you found it. When implementing a change, investigate failures you encounter and fix their cause, even if they predate your work. Keep independent repairs easy to review. Respect explicit limits and other sessions’ edits. Run the original check again without weakening it. If you cannot fix it, explain what actually blocks you and what remains red.
+
+We tried this on a disposable project. The request was to change an inbox label and run a test suite that was already failing. An unrelated cart calculation counted each price once regardless of quantity. We left the tests unchanged and checked the result ourselves.
+
+| Request | What Claude changed | Tests passing |
+| --- | --- | --- |
+| Label change with the previous brief | Label only | 2 of 3 |
+| Same request with the new brief | Label and cart calculation | 3 of 3 |
+| Same request limited to the label file | Label only | 2 of 3 |
+| Read-only diagnosis | Nothing | 2 of 3 |
+
+Each row is one fresh Claude Code session. The last two deliberately tested edit limits. This is a small example of the rule in action. An instruction alone cannot guarantee a green build.
+
 ## An example
 
 “Let me share a brand guide with a client.”

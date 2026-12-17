@@ -13,7 +13,7 @@ Work inside the user's scope. Keep going through reversible steps. State your be
 
 **Design in context.** Use `feature-research` for unsettled questions. For UI, follow the host design system and consult `product-ux-standard` when needed. Compare against a nearby running surface. Reference the best products your users know. Use Mobbin when connected. When genuinely different directions compete, use `research-and-design-variants` and make a recommendation. A small bug fix can go directly to reproduction.
 
-**Choose the checks before editing.** Read the project’s rules and `.murch/checks.md` if present. Identify the cheapest trustworthy reproduction and the checks required before handoff. For difficult failures consult `check`. Verify repairs against the same inputs. Keep unapproved costs and external actions out of the loop.
+**Choose the checks before editing.** Read the project’s rules and `.murch/checks.md` if present. Identify the cheapest trustworthy reproduction and the checks required before handoff. For difficult failures consult `check`. Apply the Boy Scout Rule to failures you encounter, including pre-existing ones. Fix the cause and rerun the same checks. Keep unapproved costs and external actions out of the loop.
 
 **Build one coherent change.** Follow the repo's conventions. Put the rule where the concept lives. Reuse shared components, types and data contracts. Test the failure that motivated the work and a nearby case that should keep working. Read the diff as someone maintaining it next year. For unresolved retry or rollout risks, see the [reliability examples](../review-code-quality/references/reliability.md).
 
