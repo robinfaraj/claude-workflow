@@ -13,3 +13,9 @@ jobs:
           python-version: "3.12"
       - run: python3 scripts/check.py
       - run: python3 skills/learn-from-corrections/scripts/test_themes.py
+      - run: python3 -m unittest discover -s tests
+      - run: python3 evals/claims/report.py --check
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24"
+      - run: node evals/guide/replay.mjs

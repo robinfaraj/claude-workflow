@@ -14,7 +14,7 @@ if [ "${1:-}" = "--uninstall" ]; then
 fi
 mkdir -p "$STORE"/{inbox,log,briefs,weekly,areas}
 [ -d "$STORE/.git" ] || git -C "$STORE" init -q
-[ -f "$STORE/.gitignore" ] || printf '*.run.log\n.nightly.lock/\ninbox/*.jsonl\nFAILED\nweekly/*.sent\n' > "$STORE/.gitignore"
+[ -f "$STORE/.gitignore" ] || printf 'config.json\n*.run.log\n.nightly.lock/\ninbox/\nFAILED\nweekly/*.sent\n' > "$STORE/.gitignore"
 [ -f "$STORE/config.json" ] || cat > "$STORE/config.json" <<JSON
 {
   "account": "",

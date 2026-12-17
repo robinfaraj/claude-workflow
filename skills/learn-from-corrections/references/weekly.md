@@ -6,7 +6,7 @@ Short enough to read in a minute; ignoring it is fine.
 - <theme title>: <n>× this week, <what was done: example added / became a value / checked by reviewers / now a failing check>
 - (top 5 only)
 
-**Customers who reported the same thing twice:** <customer: job, session started on <date>, state> or "none".
+**Recurring issues** — list the task and status only. Omit customer names, session identifiers and quotes.
 
 **Checks added:** <check, repo, PR link> or "none".
 

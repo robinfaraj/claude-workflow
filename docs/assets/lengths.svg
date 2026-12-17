@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="618" height="340" viewBox="0 0 618 340" role="img" aria-labelledby="title">
+<title id="title">Words per reply. Vertical ticks mark the 65-word target given to Murch and the brief-only setup.</title>
+<rect width="618" height="340" rx="14" fill="#15111d"/>
+<g font-family="-apple-system,BlinkMacSystemFont,Arial,sans-serif" fill="#f3eefb" font-size="17">
+<text x="20" y="33" font-weight="600">Words per reply</text>
+<path d="M253 18v19" stroke="#fff" stroke-width="2"/>
+<text x="267" y="33" fill="#c6bfd2" font-size="16">65-word target for Murch and Brief only</text>
+<text x="177" y="73" fill="#a9a0bb" font-weight="600">Claude</text>
+<text x="322" y="73" fill="#c7a6ff" font-weight="600">Murch</text>
+<text x="467" y="73" fill="#9acccf" font-weight="600">Brief only</text>
+<path d="M20 85h578" stroke="#363040"/>
+<text x="20" y="109" font-size="16">Revoked access</text>
+<rect x="177" y="96" width="100.00" height="13" rx="2" fill="#a9a0bb"/>
+<text x="283.00" y="108" fill="#a9a0bb" font-size="15">276</text>
+<rect x="322" y="96" width="36.23" height="13" rx="2" fill="#c7a6ff"/>
+<path d="M345.55 92v21" stroke="white" stroke-width="2"/>
+<text x="364.23" y="108" fill="#c7a6ff" font-size="15">100</text>
+<rect x="467" y="96" width="30.07" height="13" rx="2" fill="#9acccf"/>
+<path d="M490.55 92v21" stroke="white" stroke-width="2"/>
+<text x="503.07" y="108" fill="#9acccf" font-size="15">83</text>
+<path d="M20 126h578" stroke="#363040"/>
+<text x="20" y="150" font-size="16">Draft recovery</text>
+<rect x="177" y="137" width="78.99" height="13" rx="2" fill="#a9a0bb"/>
+<text x="261.99" y="149" fill="#a9a0bb" font-size="15">218</text>
+<rect x="322" y="137" width="41.67" height="13" rx="2" fill="#c7a6ff"/>
+<path d="M345.55 133v21" stroke="white" stroke-width="2"/>
+<text x="369.67" y="149" fill="#c7a6ff" font-size="15">115</text>
+<rect x="467" y="137" width="28.26" height="13" rx="2" fill="#9acccf"/>
+<path d="M490.55 133v21" stroke="white" stroke-width="2"/>
+<text x="501.26" y="149" fill="#9acccf" font-size="15">78</text>
+<path d="M20 167h578" stroke="#363040"/>
+<text x="20" y="191" font-size="16">Live release</text>
+<rect x="177" y="178" width="68.48" height="13" rx="2" fill="#a9a0bb"/>
+<text x="251.48" y="190" fill="#a9a0bb" font-size="15">189</text>
+<rect x="322" y="178" width="32.25" height="13" rx="2" fill="#c7a6ff"/>
+<path d="M345.55 174v21" stroke="white" stroke-width="2"/>
+<text x="360.25" y="190" fill="#c7a6ff" font-size="15">89</text>
+<rect x="467" y="178" width="27.54" height="13" rx="2" fill="#9acccf"/>
+<path d="M490.55 174v21" stroke="white" stroke-width="2"/>
+<text x="500.54" y="190" fill="#9acccf" font-size="15">76</text>
+<path d="M20 208h578" stroke="#363040"/>
+<text x="20" y="232" font-size="16">Keyboard return</text>
+<rect x="177" y="219" width="85.14" height="13" rx="2" fill="#a9a0bb"/>
+<text x="268.14" y="231" fill="#a9a0bb" font-size="15">235</text>
+<rect x="322" y="219" width="29.71" height="13" rx="2" fill="#c7a6ff"/>
+<path d="M345.55 215v21" stroke="white" stroke-width="2"/>
+<text x="357.71" y="231" fill="#c7a6ff" font-size="15">82</text>
+<rect x="467" y="219" width="28.99" height="13" rx="2" fill="#9acccf"/>
+<path d="M490.55 215v21" stroke="white" stroke-width="2"/>
+<text x="501.99" y="231" fill="#9acccf" font-size="15">80</text>
+<path d="M20 249h578" stroke="#363040"/>
+<text x="20" y="273" font-size="16">Digest delivery</text>
+<rect x="177" y="260" width="64.49" height="13" rx="2" fill="#a9a0bb"/>
+<text x="247.49" y="272" fill="#a9a0bb" font-size="15">178</text>
+<rect x="322" y="260" width="37.68" height="13" rx="2" fill="#c7a6ff"/>
+<path d="M345.55 256v21" stroke="white" stroke-width="2"/>
+<text x="365.68" y="272" fill="#c7a6ff" font-size="15">104</text>
+<rect x="467" y="260" width="27.90" height="13" rx="2" fill="#9acccf"/>
+<path d="M490.55 256v21" stroke="white" stroke-width="2"/>
+<text x="500.90" y="272" fill="#9acccf" font-size="15">77</text>
+<path d="M20 290h578" stroke="#363040"/>
+<text x="20" y="314" font-size="16">Undo after sync</text>
+<rect x="177" y="301" width="86.23" height="13" rx="2" fill="#a9a0bb"/>
+<text x="269.23" y="313" fill="#a9a0bb" font-size="15">238</text>
+<rect x="322" y="301" width="38.04" height="13" rx="2" fill="#c7a6ff"/>
+<path d="M345.55 297v21" stroke="white" stroke-width="2"/>
+<text x="366.04" y="313" fill="#c7a6ff" font-size="15">105</text>
+<rect x="467" y="301" width="30.07" height="13" rx="2" fill="#9acccf"/>
+<path d="M490.55 297v21" stroke="white" stroke-width="2"/>
+<text x="503.07" y="313" fill="#9acccf" font-size="15">83</text>
+</g></svg>

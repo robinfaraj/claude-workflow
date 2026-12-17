@@ -1,6 +1,6 @@
 ---
 name: review-code-quality
-description: Review a codebase or one area of it for quality, from evidence, and leave it easier for the next session to work in. Use when the user types /review-code-quality, or asks for a "code cleanup", "code quality review", "is this codebase world class", "clean up this area", "would a new engineer understand this", or wants standards written down and enforced.
+description: Audit maintainability, duplication or architecture when a code review is requested.
 ---
 
 # Codebase audit
@@ -49,4 +49,4 @@ To stop a mistake from coming back, use the first that works:
 - **Delete** (with the commit that explains why it was there), **simplify**, **leave alone**.
 - **Traps for the next session**, and the check, type or single place that removes each.
 - **Proposed order of work**, as small PRs.
-Write agreed standards into the project's engineering standard or the nearest nested CLAUDE.md, in as few lines as possible, and file tickets for what is not done now.
+When authorized, record agreed standards in the project’s existing guide. Keep follow-ups together in the existing work item.

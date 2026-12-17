@@ -1,22 +1,22 @@
 ---
 name: apply-quality-bar
-description: The quality bar and working method for product, design and engineering work. Use when the user types /apply-quality-bar, or asks for "world class", "creme de la creme", "Linear-level", "Apple-level", "top 1%", "like a VC-backed startup would build it", or says "act as a world class team".
-disable-model-invocation: true
+description: Own a substantial product change from customer need to verified implementation.
 ---
 
-# The bar
+# Own the customer outcome
 
-Task: $ARGUMENTS
+$ARGUMENTS
 
-The standard is what the product, design and engineering teams at Linear and Apple would ship, and what a staff engineer at Stripe would merge. The user is an experienced engineer and founder who notices everything and does not want to be the first person to see the flaws.
+Work inside the user's scope. Keep going through reversible steps. State your best recommendation when a real tradeoff remains. Respect other agents' work. A personal standard for quality grants no extra permissions.
 
-## How to work
-1. **Start from the user and the job, not from the screen.** Before anything else, write three lines: who uses this (role, skill, mood and device at that moment), what they are trying to get done and why, and what "done well" means for them. Read the project's own product docs, personas and brand guide for this; do not guess. Reason from that up: if this screen did not exist, what is the simplest thing that gets them there? Every later choice (density, tone, how much motion, how playful) is judged against these three lines, not against what looks impressive. A tool for media buyers at work and a consumer fitness app do not get the same answer.
-2. **Decide like an owner.** The user does not have time to review architecture or plans. Make the call, say in one line what you chose and why, and move. Ask only when the answer changes what gets built and you cannot find it out.
-3. **Ground truth before opinions.** Read what exists in the code and what is live. Where it matters, look at real usage data and at how the best products solve the same problem (web search, Mobbin if connected). Cite what you used.
-4. **Visible work gets shown before it is built.** For any new screen, flow or page, or a redesign, run `/research-and-design-variants` first: variants in an artifact, the user picks a direction. Skip this for fixes and for changes inside a settled design.
-5. **Engineering.** Follow the repo's own conventions and skills. Consistent, reusable, no dead code, no silent error handling, tests where they protect behaviour. Code that a new engineer would call well organised.
-6. **Familiar in how it works, special in how it feels.** Jakob's law first: before designing any screen, find how 2 or 3 leading products these users already know do the same job, and follow that pattern. Then Hick, Fitts, Tesler, the Doherty threshold and the peak-end rule; the full list is in `/review-until-polished`. Never invent a new way to do a standard thing.
-7. **UI and copy.** Load `product-ux-standard` if it exists, and the project's design-system skill. Every state is designed: loading, empty, error, first run, long content, small screen. Copy goes through `ux-writing` and `unslop`; no jargon, no narration, no filler eyebrows.
-8. **Never show unpolished work.** Before reporting, run `/review-until-polished` on anything a user will see. Look at it yourself in the running app first; a screenshot the user has to send back is a miss.
-9. **Report in plain words.** What is done, what you verified and how, and what is left for the user's taste. No wall of text.
+**Start with the decision.** Who needs this, what would make their job easier, and what would convince you it worked? Inspect the product and what customers actually do. When the evidence is thin, say so. Find the existing concept and the simplest way to extend it. Consider removing a step. Consult product and engineering reviewers when the tradeoff merits it and delegation is allowed.
+
+**Design in context.** Use `feature-research` for unsettled questions. For UI, follow the host design system and consult `product-ux-standard` when needed. Compare against a nearby running surface. Reference the best products your users know. Use Mobbin when connected. When genuinely different directions compete, use `research-and-design-variants` and make a recommendation. A small bug fix can go directly to reproduction.
+
+**Choose the checks before editing.** Read the project’s rules and `.murch/checks.md` if present. Identify the cheapest trustworthy reproduction and the checks required before handoff. For difficult failures consult `check`. Verify repairs against the same inputs. Keep unapproved costs and external actions out of the loop.
+
+**Build one coherent change.** Follow the repo's conventions. Put the rule where the concept lives. Reuse shared components, types and data contracts. Test the failure that motivated the work and a nearby case that should keep working. Read the diff as someone maintaining it next year.
+
+**Experience it.** Walk the job with real controls. Use `review-until-polished` for meaningful interaction changes. Follow the effect to its destination. Check a plausible way the result might be wrong even though it looks right. If you cannot run it, name the gap.
+
+Deliver the working result, a way to try it, the strongest evidence and what remains uncertain. Distinguish a local build, a preview and a verified release.

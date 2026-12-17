@@ -1,30 +1,15 @@
 ---
 name: work-overnight
-description: The user is going to sleep or leaving and wants work to continue unattended. Use when the user types /work-overnight, or says "going to sleep", "I'm off to bed", "work on this overnight", "will it be ready in the morning", or "what will you do while I'm asleep".
+description: Continue an explicitly requested unattended task within agreed limits.
+disable-model-invocation: true
 ---
 
-# Overnight run
+# While the user is away
 
-Goal for the morning: $ARGUMENTS (default: finish what this session is working on)
+Agree on the outcome, stopping point, runtime and budget. Identify any missing authorization early. Check whether the session can actually survive disconnect or sleep. Never promise a wakeup or a restart without an existing scheduler.
 
-## Before the user leaves (answer in under ten lines, right away)
-1. **Plan.** What you will finish tonight, in order, and what "done" means for each.
-2. **Blockers.** Anything that needs them now: a decision, a login, an approval, a 2FA code, a credential. Ask all of it in one go. If there is nothing, say so.
-3. **Limits.** What you will not do without them. Default: no production data writes, no spending money, no messages to customers, no force pushes. Merging and deploying follow the project's own rules.
-4. **Will it survive.** Check that the machine stays awake: start `caffeinate -dimsu -w $PPID` in the background if it is not already running, and tell them to leave the lid open and the charger in. If the work can run in the cloud instead, say that this is the safer option.
+Keep going on reversible work inside the agreed scope. Preserve other sessions' work. When blocked, record the reason and move to independent tasks. Only contact others, publish, spend, change live data, create additional sessions or change machine settings if specifically authorized. Keep the existing work item current when allowed.
 
-## While they are away
-- Do not stop to ask. Decide like an owner (see `/apply-quality-bar`), note each decision in one line for the morning report.
-- If you hit a usage limit, the session continues on its own after the reset; leave it.
-- If one item is blocked, write down why and move to the next. Never sit idle waiting.
-- If the context grows very long, or a separate piece of work should run beside this one, hand it to a fresh session with `/handoff-to-new-session`: it starts the session itself, so the work goes on without anyone at the keyboard. List every session you started in the morning report.
-- Run `/review-until-polished` on anything user-facing before calling it finished.
-- Keep tickets current as the global rules say.
+Run the most relevant checks. For visible changes, exercise the real interaction and try one plausible way it could fail despite looking complete. Capture what was tested and where. Stop when the outcome is verified within scope or no useful authorized work remains.
 
-## Morning report (the last thing you write)
-- **Done and verified**, with links (PR, preview, live URL, build).
-- **Decisions I made**, one line each.
-- **Blocked**, with exactly what is needed from them.
-- **Sessions I started**, each with its name and where to open it (Maxwell, or `claude attach <id>`).
-- **Look at this first**: the one thing they should check.
-Send a push notification when the report is ready, if that tool is available.
+Leave the most useful link first. State what is ready to try, what is live, what you verified, any important decisions, and the next action for anything still open. Identify running tasks by name and location. Say whether this conversation can close.

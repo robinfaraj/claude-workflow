@@ -1,11 +1,16 @@
 {
   "name": "claude-workflow",
-  "owner": { "name": "Robin Faraj" },
+  "owner": {
+    "name": "Robin Faraj"
+  },
   "plugins": [
     {
       "name": "flow",
       "source": "./",
-      "description": "Commands for building to a high bar: /apply-quality-bar, /research-and-design-variants, /review-until-polished, /merge-deploy-verify, /close-session-safely, /handoff-to-new-session, /work-overnight, /review-code-quality. Learns from corrections every night."
+      "description": "Work normally in Claude Code. Murch guides product decisions, design and verification as needed. Slash commands are optional."
     }
-  ]
+  ],
+  "metadata": {
+    "description": "Work normally in Claude Code. Murch guides product decisions, design and verification as needed. Slash commands are optional."
+  }
 }

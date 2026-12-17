@@ -10,4 +10,4 @@ Started by the nightly learning job on <date>, because the same complaint came b
 2. **The shared cause.** Put every report side by side and find what they have in common, an unclear screen or step included. Each earlier answer was either proven or a guess: say which. A customer who reports the same thing again after "it was a misunderstanding" is telling us the product is unclear.
 3. **Fix the cause,** through the repo's normal gate (cpo/cto when it changes what customers meet, customer-qa, design-critic).
 4. **Prove it as them:** a fresh agent does their real task on the live product on their kind of device, recorded. Only then is it fixed.
-5. **Close:** the ticket updated with the recording, a draft reply for the founder that links it, and a row in `docs/qa/founder-catches.md` if a review missed it.
+5. Prepare a redacted summary and local reproduction for the owner. Include a regression case when relevant. Share only with permission.

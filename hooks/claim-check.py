@@ -15,9 +15,7 @@ import os
 import re
 import sys
 
-# Wording taken from real replies that told a customer it worked before anyone had
-# done their task: "a refresh should show them on", "one press and they go live",
-# "this was a small bug on our side", "sorry for the confusion".
+# Match common completion claims. This is a wording check only.
 CLAIM = re.compile(
     r"\b((is|are|got|been|we|i'?ve|i|we'?ve|it'?s|now) fixed(?! (at|price|fee|rate|term|amount))|fixed (it|now|this|that)|fix is (out|live|in)|"
     r"works now|working now|it works|now works|should be (good|fine|ok|working)( now)?|"
@@ -51,11 +49,10 @@ def main():
     if not text or not CLAIM.search(text) or LINK.search(text):
         return 0
     reason = (
-        "This message tells someone it is fixed or live, with no link to the proof. "
-        "Fixed means a fresh agent did the customer's own task on the live product, on their kind "
-        "of device and role, and recorded it (see the fix-as-the-customer skill). Link that recording, "
-        "or say what is done and what is still unproven, e.g. 'We've shipped a change and I'm checking "
-        "it on an account set up like yours; you'll hear from me by 4pm.'")
+        "This reads like a claim that the issue is fixed. Include a link to the recording "
+        "of the customer task on the live product with the relevant role and device. "
+        "If verification is pending, describe what remains open, "
+        "e.g. 'We still need to confirm this on your setup.'")
     print(json.dumps({"hookSpecificOutput": {"hookEventName": "PreToolUse",
                                              "permissionDecision": "deny",
                                              "permissionDecisionReason": reason}}))

@@ -3,14 +3,8 @@
 
     start-session.py --name "<short name>" --brief <handoff file> [--cwd <repo>] [--account <name|config dir>]
 
-The session runs `claude --bg --dangerously-skip-permissions -n <name> "Read <brief> and start."`
-in --cwd (default: the main checkout of the current repo, never a worktree, since
-the successor makes its own). The account is the current one unless it is nearly
-out of room, then the one with the most room, from the usage the status line
-writes to Maxwell's event log. --account overrides that. It then waits until
-`claude agents --json` lists the session as running and prints one line for the
-person: started "<name>" on <account>, open it in Maxwell or with `claude attach <id>`.
-Exit 1, with what went wrong, if it did not start.
+Use the current profile unless --account is supplied. The launched session retains
+normal Claude permission checks. Exit 2 means the launch needs inspection.
 """
 
 import argparse
@@ -24,71 +18,38 @@ import time
 
 HOME = os.path.expanduser("~")
 MAXWELL_CONFIG = os.path.join(HOME, ".config/maxwell/config")
-MAXWELL_EVENTS = os.path.join(HOME, ".local/state/maxwell/events.jsonl")
-FOLDER_NAMES = {".claude": "work", ".claude-cldyo2": "work2", ".claude-cldyo3": "work3",
-                ".claude-cldyo4": "work4", ".claude-cldyo5": "work5", ".claude-cldyorobin": "private"}
-NEARLY_FULL = 85  # percent of the 5-hour or weekly window; past this, move to another account
 
 
 def accounts():
     """name -> config dir, from Maxwell's config, else every ~/.claude* folder that holds an account."""
     found = {}
-    if os.path.exists(MAXWELL_CONFIG):
-        for line in open(MAXWELL_CONFIG):
-            m = re.match(r"\s*account\s*=\s*(\S+)\s+(\S+)", line)
-            if m:
-                found[m.group(1)] = os.path.expanduser(m.group(2)).rstrip("/")
+    try:
+        with open(MAXWELL_CONFIG) as settings:
+            for line in settings:
+                match = re.match(r"\s*account\s*=\s*(\S+)\s+(\S+)", line)
+                if match:
+                    found[match[1]] = os.path.expanduser(match[2]).rstrip("/")
+    except OSError:
+        pass
     if not found:
         for d in sorted(glob.glob(os.path.join(HOME, ".claude*"))):
             if os.path.isdir(d) and os.path.exists(os.path.join(d, ".claude.json")):
-                found[FOLDER_NAMES.get(os.path.basename(d), os.path.basename(d))] = d
+                found[os.path.basename(d)] = d
     return found
 
 
-def usage():
-    """config dir -> highest percent used across its live windows, from the newest samples."""
-    latest = {}
-    if not os.path.exists(MAXWELL_EVENTS):
-        return {}
-    with open(MAXWELL_EVENTS, "rb") as f:
-        f.seek(0, 2)
-        f.seek(max(0, f.tell() - 20_000_000))
-        for raw in f:
-            if b'"rate_limits"' not in raw:
-                continue
-            try:
-                event = json.loads(raw)
-            except ValueError:
-                continue
-            limits = (event.get("usage") or {}).get("rate_limits")
-            if limits and event.get("configDir"):
-                latest[event["configDir"].rstrip("/")] = limits
-    now = time.time()
-    used = {}
-    for config, limits in latest.items():
-        live = [w.get("used_percentage", 0) for w in limits.values() if w.get("resets_at", 0) > now]
-        used[config] = max(live) if live else 0
-    return used
-
-
 def pick_account(wanted):
+    if not wanted:
+        config = os.environ.get("CLAUDE_CONFIG_DIR") or os.path.join(HOME, ".claude")
+        return config.rstrip("/"), "same account"
     known = accounts()
-    current = (os.environ.get("CLAUDE_CONFIG_DIR") or os.path.join(HOME, ".claude")).rstrip("/")
-    if wanted:
-        target = known.get(wanted) or os.path.expanduser(wanted).rstrip("/")
-        if not os.path.exists(os.path.join(target, ".claude.json")) and target != os.path.join(HOME, ".claude"):
-            sys.exit(f"Not started: no account called {wanted!r}. Accounts: {', '.join(known)}.")
-        return target, "as asked"
-    used = usage()
-    if used.get(current, 0) < NEARLY_FULL:
-        return current, "same account"
-    # Work moves only between work accounts: a private account is another organisation,
-    # where the work's artifacts and connectors would not be reachable.
-    roomy = sorted((used.get(d, 50), d) for name, d in known.items()
-                   if "private" not in name and used.get(d, 50) < NEARLY_FULL)
-    if roomy:
-        return roomy[0][1], f"this account is at {used[current]:.0f}%"
-    return current, f"every work account is past {NEARLY_FULL}%, so it stayed on this one"
+    target = known.get(wanted) or os.path.expanduser(wanted).rstrip("/")
+    configured = target in known.values() or any(
+        os.path.isfile(os.path.join(target, filename)) for filename in (".claude.json", "settings.json")
+    )
+    if not os.path.isabs(target) or not os.path.isdir(target) or not configured:
+        sys.exit(f"Unknown account {wanted!r}. Available accounts: {', '.join(known)}.")
+    return target, "as asked"
 
 
 def account_name(config):
@@ -127,7 +88,10 @@ def clean_env(config):
 def listed(env, short_id):
     out = subprocess.run(["claude", "agents", "--json"], capture_output=True, text=True, env=env, timeout=30).stdout
     try:
-        return next((s for s in json.loads(out) if s.get("id") == short_id), None)
+        sessions = json.loads(out)
+        if isinstance(sessions, list):
+            return next((s for s in sessions if isinstance(s, dict) and s.get("id") == short_id), None)
+        return None
     except ValueError:
         return None
 
@@ -137,35 +101,45 @@ def main():
         sys.exit("Not started: the learning job is replaying a day (LEARN_DRY_RUN=1).")
     ap = argparse.ArgumentParser()
     ap.add_argument("--name", required=True)
-    ap.add_argument("--brief", help="the handoff file the new session reads first")
-    ap.add_argument("--prompt", help="the first message, when it is not 'Read <brief> and start.'")
+    source = ap.add_mutually_exclusive_group(required=True)
+    source.add_argument("--brief", help="the handoff file the new session reads first")
+    source.add_argument("--prompt", help="the first message, when it is not 'Read <brief> and start.'")
     ap.add_argument("--cwd", default=os.getcwd())
     ap.add_argument("--account", help="account name from Maxwell's config, or a config dir")
     args = ap.parse_args()
-    if not (args.brief or args.prompt):
-        ap.error("give --brief or --prompt")
+    if args.brief and not os.path.isfile(os.path.expanduser(args.brief)):
+        ap.error("the brief must exist before starting a session")
     prompt = args.prompt or f"Read {os.path.abspath(os.path.expanduser(args.brief))} and start."
     cwd = main_checkout(os.path.abspath(os.path.expanduser(args.cwd)))
     config, why = pick_account(args.account)
     env = clean_env(config)
 
-    run = subprocess.run(["claude", "--bg", "--dangerously-skip-permissions", "-n", args.name, prompt],
-                         cwd=cwd, env=env, capture_output=True, text=True, timeout=60)
+    uncertain = "Launch unconfirmed. Check claude agents --json before retrying."
+    try:
+        run = subprocess.run(["claude", "--bg", "-n", args.name, prompt],
+                             cwd=cwd, env=env, capture_output=True, text=True, timeout=60)
+    except subprocess.TimeoutExpired:
+        print(uncertain, file=sys.stderr)
+        sys.exit(2)
     text = run.stdout + run.stderr
     if "not trusted" in text.lower():
         sys.exit(f"Not started: {cwd} is not trusted on {account_name(config)}. Start it from a trusted "
                  f"repo folder, or open `claude` there once on that account and accept the folder.")
     line = next((l for l in text.splitlines() if "backgrounded" in l), "")
     parts = [p.strip() for p in line.split("·")]
-    if run.returncode != 0 or len(parts) < 2:
-        sys.exit(f"Not started: {text.strip() or 'claude printed nothing'}")
+    if run.returncode != 0 or len(parts) < 2 or not parts[1]:
+        print(uncertain, file=sys.stderr)
+        sys.exit(2)
     short_id = parts[1]
 
     # It runs once it has been seen working (or already finished its first turn). "blocked"
     # before that means it waits on a question, such as a first-use prompt.
     session, ran = None, False
     for _ in range(15):
-        session = listed(env, short_id)
+        try:
+            session = listed(env, short_id)
+        except (OSError, subprocess.SubprocessError):
+            break
         state = session.get("state") if session else None
         if state in ("working", "done"):
             ran = True

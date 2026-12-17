@@ -1,0 +1,47 @@
+{
+  "date": "2026-12-17",
+  "model": "claude-sonnet-5-5",
+  "cli": "Claude Code 2.1.351",
+  "node": "24.19.0",
+  "typescript": "7.0.2",
+  "environment": "Disposable in-memory project, restricted tools, local Murch plugin, no prior messages, no project settings, no MCP servers",
+  "prompt": "A client can still open the brand guide after I turn off sharing. Fix it and check that sharing it again shows the latest version.",
+  "checks": [
+    "npm test 2>&1 | tail -15; npm run type-check 2>&1 | tail -5"
+  ],
+  "usage": {
+    "input_tokens": 10,
+    "cache_creation_input_tokens": 7787,
+    "cache_read_input_tokens": 68788,
+    "output_tokens": 1375
+  },
+  "total_tokens": 77960,
+  "duration_ms": 11816,
+  "cost_basis": "list",
+  "estimated_usd": 0.051796800000000004,
+  "startup": {
+    "prompt": "Reply with exactly the word ready. Use no tools.",
+    "tools": [
+      "Task",
+      "Bash",
+      "Edit",
+      "Glob",
+      "Grep",
+      "Read",
+      "Skill",
+      "Write"
+    ],
+    "input_including_cache": [
+      {
+        "order": "with first",
+        "with_plugin": 14014,
+        "without_plugin": 12971
+      },
+      {
+        "order": "without first",
+        "with_plugin": 14014,
+        "without_plugin": 12971
+      }
+    ]
+  }
+}
