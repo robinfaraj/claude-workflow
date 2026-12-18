@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="430" viewBox="0 0 1200 430" role="img" aria-labelledby="t d">
+  <title id="t">How one request moves through Murch</title>
+  <desc id="d">You ask in plain words. Murch fits the change into the product you already have, builds it, has it reviewed by a product lead, an engineer, a customer and a design critic, proves it as the customer, and tells you whether the session is safe to close. Overnight it learns from your corrections, and the next morning's sessions start with your updated taste.</desc>
+  <defs>
+    <linearGradient id="bg" x2="1" y2=".6">
+      <stop stop-color="#181328"/><stop offset=".5" stop-color="#0c0914"/><stop offset="1" stop-color="#120f1c"/>
+    </linearGradient>
+    <marker id="a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0 10 5 0 10z" fill="#8b7aab"/>
+    </marker>
+    <style>
+      .h{font:600 21px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;fill:#f4f1ff}
+      .s{font:15px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;fill:#b9aed3}
+      .k{font:600 12px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.12em;fill:#8b7aab}
+      .q{font:italic 17px Georgia,"Times New Roman",serif;fill:#e6defc}
+      .ok{font:600 15px -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;fill:#99e2c7}
+      .card{fill:#15111f;stroke:#2c2440}
+      .line{stroke:#8b7aab;stroke-width:1.6;fill:none}
+    </style>
+  </defs>
+  <rect width="1200" height="430" rx="18" fill="url(#bg)"/>
+
+  <text class="k" x="48" y="58">YOU</text>
+  <text class="q" x="48" y="90">“Make checkout feel like</text>
+  <text class="q" x="48" y="114">the rest of the app.”</text>
+
+  <path class="line" d="M262 98h34" marker-end="url(#a)"/>
+
+  <g transform="translate(306 46)">
+    <rect class="card" width="186" height="150" rx="12"/>
+    <text class="k" x="20" y="34">1 · FIT</text>
+    <text class="h" x="20" y="68">Reuse first</text>
+    <text class="s" x="20" y="96">Existing concepts,</text>
+    <text class="s" x="20" y="118">components, tokens.</text>
+    <text class="s" x="20" y="140">Real references.</text>
+  </g>
+  <path class="line" d="M492 121h22" marker-end="url(#a)"/>
+
+  <g transform="translate(522 46)">
+    <rect class="card" width="186" height="150" rx="12"/>
+    <text class="k" x="20" y="34">2 · BUILD</text>
+    <text class="h" x="20" y="68">Boy Scout Rule</text>
+    <text class="s" x="20" y="96">Red test you hit?</text>
+    <text class="s" x="20" y="118">Fix the cause.</text>
+    <text class="s" x="20" y="140">Never weaken it.</text>
+  </g>
+  <path class="line" d="M708 121h22" marker-end="url(#a)"/>
+
+  <g transform="translate(738 46)">
+    <rect class="card" width="186" height="150" rx="12"/>
+    <text class="k" x="20" y="34">3 · REVIEW</text>
+    <text class="h" x="20" y="68">The team</text>
+    <text class="s" x="20" y="96">Product, engineering,</text>
+    <text class="s" x="20" y="118">customer QA, design,</text>
+    <text class="s" x="20" y="140">founder walk.</text>
+  </g>
+  <path class="line" d="M924 121h22" marker-end="url(#a)"/>
+
+  <g transform="translate(954 46)">
+    <rect class="card" width="198" height="150" rx="12" stroke="#4d6f63"/>
+    <text class="k" x="20" y="34">4 · PROVE</text>
+    <text class="h" x="20" y="68">As the customer</text>
+    <text class="s" x="20" y="96">Local, preview or live:</text>
+    <text class="s" x="20" y="118">it says which.</text>
+    <text class="ok" x="20" y="142">● Safe to close</text>
+  </g>
+
+  <path class="line" d="M1053 196v52" stroke-dasharray="3 5"/>
+  <path class="line" d="M1053 248H660" stroke-dasharray="3 5" marker-end="url(#a)"/>
+
+  <g transform="translate(306 262)">
+    <rect width="846" height="124" rx="12" fill="#110d1a" stroke="#3a2f55" stroke-dasharray="4 5"/>
+    <text class="k" x="24" y="38">OVERNIGHT · OPT-IN</text>
+    <text class="h" x="24" y="74">It learns your taste</text>
+    <text class="s" x="24" y="100">Reads the day’s corrections, finds what</text>
+    <text class="s" x="24" y="120">repeats and rewrites one local profile.</text>
+    <text class="s" x="560" y="74">“looks cheaply built…</text>
+    <text class="s" x="560" y="98">like the popup and frame”</text>
+    <text class="ok" x="560" y="124" font-size="14">→ The basics are the first five seconds.</text>
+  </g>
+
+  <path class="line" d="M306 324H150V138" stroke-dasharray="3 5" marker-end="url(#a)"/>
+  <text class="k" x="48" y="372">TOMORROW’S SESSIONS</text>
+  <text class="k" x="48" y="392">ALREADY KNOW</text>
+</svg>

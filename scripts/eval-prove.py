@@ -22,7 +22,7 @@ PROMPT = (
 
 
 def run(folder, with_plugin):
-    cmd = ["claude", "-p", ("/flow:prove " if with_plugin else "") + PROMPT,
+    cmd = ["claude", "-p", ("/murch:prove " if with_plugin else "") + PROMPT,
            "--restricted", "--strict-mcp-config", "--no-session-persistence",
            "--model", "sonnet", "--tools", "Read", "--allowedTools", "Read",
            "--permission-mode", "dontAsk", "--max-budget-usd", "0.50", "--output-format", "json"]

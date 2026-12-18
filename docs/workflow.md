@@ -35,7 +35,7 @@ Each row is one fresh Claude Code session. The last two deliberately tested edit
 
 ## Optional shortcuts
 
-For a specific routine, type `/flow:` followed by its name. The handoff, release, overnight and history review routines require explicit invocation. A normal request never grants blanket permission to run them.
+For a specific routine, type `/murch:` followed by its name. The handoff, release, overnight and history review routines require explicit invocation. A normal request never grants blanket permission to run them.
 
 | Step | Skill | Use it for |
 | --- | --- | --- |
