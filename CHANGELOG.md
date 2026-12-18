@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.18.1
+
+- Removed the `creative-strategist` and `store-strategist` agents. They judged one company’s paid ads and store pages and never belonged in a general workflow. Five role agents remain.
+
 ## 0.18.0
 
 - The plugin is called `murch` and its shortcuts are `/murch:…`. Uninstall `flow@claude-workflow`, then add the `robinsadeghpour/murch` marketplace and install `murch@murch`. The old one-line install command did not work.

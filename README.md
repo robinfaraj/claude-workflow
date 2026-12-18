@@ -26,7 +26,7 @@ That only works if I can trust what comes back. Interfaces that feel considered 
 You don’t learn commands. You install it and keep working.
 
 <p align="center">
-  <b>1,200+</b> PRs in November &nbsp;·&nbsp; <b>170-word</b> always-on brief &nbsp;·&nbsp; <b>7</b> reviewers &nbsp;·&nbsp; <b>16</b> skills &nbsp;·&nbsp; <b>0</b> commands to learn
+  <b>1,200+</b> PRs in November &nbsp;·&nbsp; <b>170-word</b> always-on brief &nbsp;·&nbsp; <b>5</b> reviewers &nbsp;·&nbsp; <b>16</b> skills &nbsp;·&nbsp; <b>0</b> commands to learn
 </p>
 
 ## Install
@@ -58,7 +58,7 @@ Restart Claude Code and ask for a change the way you always do. [Setup is option
 
 ## Meet the team
 
-Seven role agents. Claude calls them when a change is big enough to need them, or you ask by name.
+Five role agents. Claude calls them when a change is big enough to need them, or you ask by name.
 
 | Agent | What they catch |
 | --- | --- |
@@ -67,8 +67,6 @@ Seven role agents. Claude calls them when a change is big enough to need them, o
 | [**Customer QA**](agents/customer-qa.md) | Breaks it the way a customer would: on a phone, on a slow network, halfway through, twice. |
 | [**Design critic**](agents/design-critic.md) | Spacing, hierarchy, states, motion and copy, judged against your own design system. |
 | [**Founder walk**](agents/founder-walk.md) | Walks the whole journey in one sitting, the evening it ships. Catches the gaps *between* screens that per-screen reviews miss. |
-| [**Creative strategist**](agents/creative-strategist.md) | Paid social ads. Makes one call per ad: run it, fix it or kill it. |
-| [**Store strategist**](agents/store-strategist.md) | Store pages, judged on profit per visitor rather than looks. |
 
 Each one is a role prompt that runs as its own subagent, so they cost extra usage. That’s why they’re not on every change.
 

@@ -57,7 +57,7 @@ For a specific routine, type `/murch:` followed by its name. The handoff, releas
 
 ## Reviewers
 
-Use the [product lead](../agents/cpo.md) and [engineering lead](../agents/cto.md) when a decision could change the build. Ask [customer QA](../agents/customer-qa.md) to break it, the [design critic](../agents/design-critic.md) to inspect the details, or the [founder](../agents/founder-walk.md) to walk the entire journey. Two specialists cover [paid creative](../agents/creative-strategist.md) and [store conversion](../agents/store-strategist.md).
+Use the [product lead](../agents/cpo.md) and [engineering lead](../agents/cto.md) when a decision could change the build. Ask [customer QA](../agents/customer-qa.md) to break it, the [design critic](../agents/design-critic.md) to inspect the details, or the [founder](../agents/founder-walk.md) to walk the entire journey.
 
 These are role prompts. They can consume additional model usage. Tools, data access, independent reviewers and publishing depend on your environment and permissions.
 
