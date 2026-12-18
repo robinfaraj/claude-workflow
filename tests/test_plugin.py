@@ -25,7 +25,7 @@ class PluginTests(unittest.TestCase):
         market = load(".claude-plugin/marketplace.json")
         entry, = market["plugins"]
         plugin = load(".claude-plugin/plugin.json")
-        self.assertEqual(f"{entry['name']}@{market['name']}", "flow@claude-workflow")
+        self.assertEqual(f"{entry['name']}@{market['name']}", "murch@murch")
         self.assertEqual(plugin["name"], entry["name"])
         self.assertEqual((ROOT / entry["source"]).resolve(), ROOT)
         self.assertTrue((ROOT / plugin["icon"]).is_file())

@@ -32,7 +32,8 @@ You don’t learn commands. You install it and keep working.
 ## Install
 
 ```sh
-claude plugin install flow --marketplace robinsadeghpour/murch
+claude plugin marketplace add robinsadeghpour/murch
+claude plugin install murch@murch
 ```
 
 Restart Claude Code and ask for a change the way you always do. [Setup is optional](docs/setup.md).
@@ -75,7 +76,7 @@ Each one is a role prompt that runs as its own subagent, so they cost extra usag
 
 Every correction you type is a lesson: *“this looks cheap”*, *“why did you stop?”*, *“nobody says that”*. Most workflows forget them when the session ends. Murch keeps them.
 
-Turn it on once with `/flow:learn-from-corrections`. Every night at 03:30 it reads the day’s conversations on your Mac, finds what you keep correcting, and rewrites one short taste profile that every new session loads. After a few weeks, mine reads like this:
+Turn it on once with `/murch:learn-from-corrections`. Every night at 03:30 it reads the day’s conversations on your Mac, finds what you keep correcting, and rewrites one short taste profile that every new session loads. After a few weeks, mine reads like this:
 
 > **The basics are the first five seconds.** Loading states, transitions, spacing, alignment, hierarchy. A few pixels off, two button heights, a generic popup or a glow reads as “nobody was here” and breaks trust in everything else.
 > *Learned from:* “looks pretty cheaply built and not world class… like the popup and frame.”
@@ -95,7 +96,7 @@ I started with a feeling: a long, specific list makes agents follow the list eve
 | Models apply a remembered preference where it fits *and* hold it back where it doesn’t in only 3.6–18.3% of cases. | Lu et al., [*PairPref*](https://arxiv.org/abs/2609.34526), 2026 | Every taste value names where it flips. |
 | Agents succeed markedly less often when they build on their own earlier work, and keeping the old conversation doesn’t close the gap. | Li et al., [*From Tasks to Projects*](https://arxiv.org/abs/2612.21569), 2026 | Handoffs write decisions and evidence down. The next session starts from those, not from a transcript. |
 | Experienced developers took 19% longer with AI and still believed it made them 20% faster. | Becker et al., [METR](https://metr.org/blog/2025-07-10-early-2025-ai-experienced-os-dev-study/), 2025 | Murch doesn’t trust the feeling of done. It proves the change as the customer and says where. |
-| AI amplifies an organization’s existing strengths and weaknesses. | [DORA](https://dora.dev/dora-report-2025/), 2025 | `/flow:setup` agrees which checks run. The Boy Scout Rule turns red tests into fixes. |
+| AI amplifies an organization’s existing strengths and weaknesses. | [DORA](https://dora.dev/dora-report-2025/), 2025 | `/murch:setup` agrees which checks run. The Boy Scout Rule turns red tests into fixes. |
 | People reached their design goals better when they steered with concrete examples. | Wang et al., [*UI Remix*](https://arxiv.org/abs/2601.18759), IUI 2026 | Design reviews compare against real screens and named teams, not adjectives. |
 
 <details>
@@ -106,6 +107,18 @@ I started with a feeling: a long, specific list makes agents follow the list eve
 Software review usually runs that list upside down: pixel-perfect screens, correct types, and nobody checks how it *feels* to move from one screen to the next. Two screens can each look perfect and still feel wrong when you cut between them. Murch reviews the cut. The swift in the logo is five frames of one movement.
 
 </details>
+
+## What agents still get wrong
+
+In January 2026 Andrej Karpathy [wrote down](https://x.com/karpathy/status/2015883857489522876) what still goes wrong after weeks of coding mostly with Claude, “despite a few simple attempts to fix it via instructions in CLAUDE.md.” Murch doesn’t answer that with more instructions. It answers each one with a step or a second pair of eyes.
+
+| What he sees | What Murch does |
+| --- | --- |
+| Models make wrong assumptions on your behalf and run with them | It reads the product before building, and asks only what the project can’t tell it |
+| They don’t present tradeoffs or push back, and are a little sycophantic | Product and engineering calls go to separate agents whose job is to disagree |
+| They bloat abstractions and leave dead code behind | The engineering lead looks for the rule the app already has, and the diff gets reviewed |
+| They change code orthogonal to the task as a side effect | Other sessions’ edits and explicit limits are respected. [Told to stay in one file, it did](docs/workflow.md#the-boy-scout-rule) |
+| Their real strength is looping until they meet a specific goal | The goal is what the customer sees, checked in the running product |
 
 ## Receipts
 
@@ -147,21 +160,21 @@ You never need these. Say what you want and Claude picks the right one. They’r
 
 | Say | Or type | What happens |
 | --- | --- | --- |
-| “Is this worth building?” | `/flow:feature-research` | Checks the idea against existing flows, customer evidence and how the best products solve it |
-| “Show me two ways this could work.” | `/flow:research-and-design-variants` | Clickable alternatives, not descriptions |
-| “Build this properly.” | `/flow:apply-quality-bar` | Takes a substantial change from the customer’s need to a verified result |
-| “Make it match the app.” | `/flow:product-ux-standard` | States, motion and copy in your existing design system |
-| “Polish it.” | `/flow:review-until-polished` | Uses the running product and fixes timing, continuity and recovery |
-| “Is this code any good?” | `/flow:review-code-quality` | Finds the shared cause and a test that keeps it fixed |
-| “Why does this only fail in CI?” | `/flow:check` | Follows the first failing step to its logs and traces, then reruns the same check |
-| “Does this actually work for the guest?” | `/flow:prove` | Read-only check of one promise against an independent observation |
-| “A customer says it’s broken.” | `/flow:fix-as-the-customer` | Reproduces it where they are before calling it fixed |
-| “Which checks should you run here?” | `/flow:setup` | Agrees local checks, CI, review and tracing for this project |
-| “Can I close this?” | `/flow:close-session-safely` | Safe to close, keep open, or unclear, with the reason |
-| “Hand this off.” | `/flow:handoff-to-new-session` | Writes the brief and starts the successor when you ask |
-| “Keep going while I sleep.” | `/flow:work-overnight` | Continues within the limits you agreed |
-| “Ship it.” | `/flow:merge-deploy-verify` | Merges, deploys and checks the live result the way users get it |
-| “Learn from my corrections.” | `/flow:learn-from-corrections` | Installs the nightly taste job |
+| “Is this worth building?” | `/murch:feature-research` | Checks the idea against existing flows, customer evidence and how the best products solve it |
+| “Show me two ways this could work.” | `/murch:research-and-design-variants` | Clickable alternatives, not descriptions |
+| “Build this properly.” | `/murch:apply-quality-bar` | Takes a substantial change from the customer’s need to a verified result |
+| “Make it match the app.” | `/murch:product-ux-standard` | States, motion and copy in your existing design system |
+| “Polish it.” | `/murch:review-until-polished` | Uses the running product and fixes timing, continuity and recovery |
+| “Is this code any good?” | `/murch:review-code-quality` | Finds the shared cause and a test that keeps it fixed |
+| “Why does this only fail in CI?” | `/murch:check` | Follows the first failing step to its logs and traces, then reruns the same check |
+| “Does this actually work for the guest?” | `/murch:prove` | Read-only check of one promise against an independent observation |
+| “A customer says it’s broken.” | `/murch:fix-as-the-customer` | Reproduces it where they are before calling it fixed |
+| “Which checks should you run here?” | `/murch:setup` | Agrees local checks, CI, review and tracing for this project |
+| “Can I close this?” | `/murch:close-session-safely` | Safe to close, keep open, or unclear, with the reason |
+| “Hand this off.” | `/murch:handoff-to-new-session` | Writes the brief and starts the successor when you ask |
+| “Keep going while I sleep.” | `/murch:work-overnight` | Continues within the limits you agreed |
+| “Ship it.” | `/murch:merge-deploy-verify` | Merges, deploys and checks the live result the way users get it |
+| “Learn from my corrections.” | `/murch:learn-from-corrections` | Installs the nightly taste job |
 
 ## The standard I hold it to
 
@@ -185,10 +198,6 @@ I don’t work that way anymore. Once your checks are good enough to trust, add 
 > Ship it yourself. Build, run the tests and check the change as the customer. Then merge, deploy and verify what’s live. Stop and ask only when the change needs another person’s review, would publish private data, or can’t be undone.
 
 That paragraph, and checks I trust, are why I stopped reviewing pull requests by hand.
-
-## Related projects
-
-[gstack](https://github.com/garrytan/gstack) · [Superpowers](https://github.com/obra/superpowers) · [pstack](https://github.com/cursor/plugins/tree/main/pstack) · [BMAD](https://github.com/bmad-code-org/BMAD-METHOD)
 
 ---
 

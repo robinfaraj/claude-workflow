@@ -1,11 +1,11 @@
 {
-  "name": "claude-workflow",
+  "name": "murch",
   "owner": {
     "name": "Robin Faraj"
   },
   "plugins": [
     {
-      "name": "flow",
+      "name": "murch",
       "source": "./",
       "license": "MIT",
       "description": "Work normally in Claude Code. Murch guides product decisions, design and verification as needed. Slash commands are optional."

@@ -1,6 +1,6 @@
 # What the evidence supports
 
-Here we tested one question. When the evidence is scattered across several files, does `/flow:prove` make Claude more likely to reach the right conclusion?
+Here we tested one question. When the evidence is scattered across several files, does `/murch:prove` (then called `/flow:prove`) make Claude more likely to reach the right conclusion?
 
 **All three approaches got six out of six right.** Murch labeled each decision consistently and used 55% fewer words than Claude with the original prompt. Adding the same reporting instruction to Claude without Murch produced the shortest answers. We saw no accuracy improvement.
 
@@ -32,7 +32,7 @@ Times are individual Claude Code durations. The runs happened sequentially and t
 On December 17, 2026, we ran Claude Code 2.1.351 with `claude-sonnet-5-5`. We wrote the six synthetic cases and expected outcomes before running them. Each trial started in a fresh directory with only that case’s three evidence files, the Read tool, restricted settings, no session history and no MCP servers. We supplied the filenames in the [exact prompts](../evals/claims/run.py). Expected answers were kept outside the directory.
 
 1. Claude got the question and a request for a short answer with evidence.
-2. Murch got the same request through [`/flow:prove`](../skills/prove/SKILL.md) with the local plugin loaded. We alternated which of these two ran first.
+2. Murch got the same request through [`/flow:prove`, now `/murch:prove`](../skills/prove/SKILL.md) with the local plugin loaded. We alternated which of these two ran first.
 3. After seeing the length difference we added an exploratory control. We appended the skill’s reporting paragraph to plain Claude’s prompt and repeated all six cases.
 
 We read each answer and checked the conclusion and decisive fact against the expected result. The grading was manual and unblinded. The wording of the label did not affect the grade. Word counts split on whitespace and include Markdown. Each cell has one run. Every Murch answer exceeded its 65-word target, as did every answer with just the reporting instruction.

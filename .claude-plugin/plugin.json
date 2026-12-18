@@ -1,6 +1,6 @@
 {
-  "name": "flow",
-  "version": "0.17.4",
+  "name": "murch",
+  "version": "0.18.0",
   "license": "MIT",
   "icon": "./.claude-plugin/icon.jpg",
   "description": "Work normally in Claude Code. Murch guides product decisions, design and verification as needed. Slash commands are optional.",
