@@ -25,7 +25,7 @@ class PluginTests(unittest.TestCase):
         market = load(".claude-plugin/marketplace.json")
         entry, = market["plugins"]
         plugin = load(".claude-plugin/plugin.json")
-        self.assertEqual(f"{entry['name']}@{market['name']}", "flow@claude-workflow")
+        self.assertEqual(f"{entry['name']}@{market['name']}", "murch@murch")
         self.assertEqual(plugin["name"], entry["name"])
         self.assertEqual((ROOT / entry["source"]).resolve(), ROOT)
         self.assertTrue((ROOT / plugin["icon"]).is_file())
@@ -59,6 +59,8 @@ class PluginTests(unittest.TestCase):
         for doc in guides:
             links = re.findall(r'\]\(([^)]+)\)|href="([^"]+)"', doc.read_text())
             for image in re.findall(r'(?:srcset|src)="([^"]+)"', doc.read_text()):
+                if image.startswith("https://"):
+                    continue
                 self.assertTrue((doc.parent / image).is_file(), image)
             for markdown, html in links:
                 dest = markdown or html

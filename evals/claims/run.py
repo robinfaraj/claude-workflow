@@ -27,7 +27,7 @@ def trial(case, arm):
     flags = []
     if arm == "murch":
         flags = ["--plugin-dir", str(ROOT)]
-        task = "/flow:prove " + task
+        task = "/murch:prove " + task
     elif arm == "brief":
         task += " " + SHORT
     argv = ["claude", "-p", task, "--restricted", "--no-session-persistence",

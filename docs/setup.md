@@ -17,16 +17,17 @@ Use a current Claude Code CLI, a shell with `cat` and Python 3 for the local hoo
 To install the published plugin, run this once from your terminal.
 
 ```sh
-claude plugin install flow --marketplace robinsadeghpour/murch
+claude plugin marketplace add robinsadeghpour/murch
+claude plugin install murch@murch
 ```
 
-Restart Claude Code normally. The repository is Murch. Claude Code lists it as `flow@claude-workflow` to keep existing installs working. Use a single installation method. If you already have this marketplace, update it and the installed plugin instead.
+Restart Claude Code normally. Claude Code lists it as `murch@murch`. Before 0.18 it was called `flow@claude-workflow`: uninstall that first. Use a single installation method. If you already have this marketplace, update it and the installed plugin instead.
 
 ## Optional project preferences
 
 > Run types and focused tests as you work. Review the diff. Leave browser tests to CI. Ask before spending money. Show me where failures leave traces.
 
-You can say this in plain language. For a guided review use `/flow:setup`. For a proposal without running project checks or making edits use `/flow:setup --inspect`.
+You can say this in plain language. For a guided review use `/murch:setup`. For a proposal without running project checks or making edits use `/murch:setup --inspect`.
 
 Claude reviews scripts, CI, review rules and debugging evidence. A trace configured for the first retry, for example, leaves no local recording if retries are off. Choose local checks, CI jobs and actions that need approval. Approve any tooling changes separately.
 
@@ -36,9 +37,9 @@ Keep your choices for one session or ask Claude to save a short `.murch/checks.m
 
 | Plain language | Shortcut |
 | --- | --- |
-| “Why did this check fail?” | `/flow:check` |
-| “Fix it and rerun the checks.” | `/flow:check fix` |
-| “Can we verify that as a guest?” | `/flow:prove` |
+| “Why did this check fail?” | `/murch:check` |
+| “Fix it and rerun the checks.” | `/murch:check fix` |
+| “Can we verify that as a guest?” | `/murch:prove` |
 
 [Explore the workflow](workflow.md) · [How one repair went](evidence.md)
 
@@ -47,8 +48,8 @@ Keep your choices for one session or ask Claude to save a short `.murch/checks.m
 For an installed copy, use these commands inside Claude Code. The second removes the local marketplace registration. To undo project changes, revert just the preferences and edits you approved.
 
 ```text
-/plugin uninstall flow@claude-workflow
-/plugin marketplace remove claude-workflow
+/plugin uninstall murch@murch
+/plugin marketplace remove murch
 ```
 
 <details>

@@ -1,5 +1,14 @@
 # Changelog
 
+## 0.18.0
+
+- The plugin is called `murch` and its shortcuts are `/murch:…`. Uninstall `flow@claude-workflow`, then add the `robinsadeghpour/murch` marketplace and install `murch@murch`. The old one-line install command did not work.
+- The README maps the mistakes Andrej Karpathy still sees agents make to what Murch does about each, and drops the related projects list.
+
+## 0.17.4
+
+- The README leads with what a day with Murch looks like: the review team, the nightly taste profile, the research behind each design decision and the receipts, plus a diagram of one request moving through it.
+
 ## 0.17.3
 
 - Murch is available under the [MIT license](LICENSE).
